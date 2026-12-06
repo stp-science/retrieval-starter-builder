@@ -979,7 +979,7 @@ export default function Home() {
   const [editingQuestions,setEditingQuestions] = useState(false);
   const [knowledgeFocus, setKnowledgeFocus] = useState<KnowledgeFocus>("focused");
   const [generated, setGenerated] = useState<GeneratedQuestion[]>([]);
-  const [reviewOpen,setReviewOpen] = useState(false);
+  const [reviewStep,setReviewStep] = useState<"ask" | "pick" | null>(null);
   const [lastQuestions,setLastQuestions] = useState<GeneratedQuestion[]>([]);
   const [repeatIds,setRepeatIds] = useState<string[]>([]);
   const reviewDialog = useRef<HTMLDialogElement|null>(null);
@@ -1027,10 +1027,17 @@ export default function Home() {
   const [showOptional,setShowOptional] = useState(false);
   const staff = useTeacherHistory();
   const questionLimit = fixedPromptCounts[activity] ?? (activity === "quiz-quiz-trade" ? Math.min(count,12) : count);
-  const usesQuestionActivity = !nonQuestionActivities.includes(activity)||(["brain-dump","cops-robbers"].includes(activity)&&knowledgeFocus==="focused");
-  useEffect(()=>{const dialog=reviewDialog.current;if(reviewOpen&&!dialog?.open)dialog?.showModal();else if(!reviewOpen&&dialog?.open)dialog.close();},[reviewOpen]);
+  // Focused Brain Dump and Cops & Robbers may track prompts, but are not question activities.
+  const offersQuestionReuse = !nonQuestionActivities.includes(activity);
+  useEffect(()=>{
+    const dialog=reviewDialog.current;
+    if(!dialog)return;
+    if(!reviewStep){if(dialog.open)dialog.close();return;}
+    if(!dialog.open)dialog.showModal();
+    dialog.querySelector<HTMLElement>("#repeat-title")?.focus();
+  },[reviewStep]);
   useEffect(()=>{if(staff.classesReady&&!staff.classes.length)setManageClasses(true);},[staff.classesReady,staff.classes.length]);
-  useEffect(()=>{setReviewOpen(false);setRepeatIds([]);setGenerated([]);setKeywordSet([]);setVisualSet([]);setListPromptSet([]);setShowAnswers(false);setRevealedRoulette(new Set());},[staff.className,staff.user?.uid,year,activity,focusId,selected.join(",")]);
+  useEffect(()=>{setReviewStep(null);setRepeatIds([]);setGenerated([]);setKeywordSet([]);setVisualSet([]);setListPromptSet([]);setShowAnswers(false);setRevealedRoulette(new Set());},[staff.className,staff.user?.uid,year,activity,focusId,selected.join(",")]);
   async function addNamedClass(event:FormEvent){event.preventDefault();if(await staff.addClass(newClassName,newClassYear))setNewClassName("");}
   function selectClass(name:string,classYear:number){staff.setClassName(name);chooseYear(classYear as YearGroup);}
   const showClassSetup = manageClasses || (staff.classesReady && !staff.classes.length);
@@ -1038,9 +1045,14 @@ export default function Home() {
   function requestGenerate(){
     if(needsSeniorClass){staff.notify(`Select a Year ${year} class or add one in Manage classes.`);return;}
     if(!staff.ready||staff.saving||!selectedTopics.length)return;
-    const bank=curriculumTopics.filter(t=>typeof year!=="number"||year<11||(t.year===year&&t.course===course)).flatMap(t=>[...questionsForActivity(t,activity),...((activity==="brain-dump"||activity==="cops-robbers")?focusedKnowledgePool([t]):[])].map(q=>({...q,topicId:t.id})));
-    const previous=lastStarterQuestions(bank,staff.history).map(q=>generated.find(g=>g.id===q.id)??q);
-    if(usesQuestionActivity&&previous.length){setLastQuestions(previous);setRepeatIds([]);setReviewOpen(true);}else void generate([]);
+    if(!offersQuestionReuse){void generate([]);return;}
+    const bank=curriculumTopics.filter(t=>t.year===year&&(![11,12,13,"IB"].includes(year)||t.course===course)).flatMap(t=>
+      questionsForActivity(t,activity).map(q=>({...q,topicId:t.id}))
+    );
+    const previous=lastStarterQuestions(bank,staff.history);
+    if(previous.length){
+      setLastQuestions(previous);setRepeatIds([]);setReviewStep("ask");
+    }else void generate([]);
   }
   function toggleRepeat(id:string,checked:boolean){
     setRepeatIds(current=>checked?[...current,id]:current.filter(x=>x!==id));
@@ -1179,7 +1191,7 @@ export default function Home() {
   async function generate(repeats:GeneratedQuestion[] = []) {
     if (!selectedTopics.length||!staff.ready||staff.saving) return;
     // The repeat picker only collects a choice; do not trap staff there while saving.
-    setReviewOpen(false);
+    setReviewStep(null);
     const pool = selectedTopics.flatMap((topic) => {
       const activityQuestions = questionsForActivity(topic,activity);
       return activityQuestions.map((question) => ({ ...question, topicId: topic.id }));
@@ -1259,11 +1271,11 @@ export default function Home() {
     const usesQuestions = !nonQuestionActivities.includes(activity)||isFocusedKnowledge;
     if(["connect-four","retrieval-clock","retrieval-placemat"].includes(activity)&&finalResult.length<requested){staff.notify(`This activity needs ${requested} different questions. Only ${finalResult.length} are available with these choices. Select more content or choose a smaller activity.`);return;}
     if(usesQuestions && !finalResult.length){
-      staff.notify("No new questions match this selection. Choose more content, or use Generate starter to select questions to revisit.");
+      staff.notify(offersQuestionReuse ? "No new questions match this selection. Choose more content, or use Generate starter to select questions to revisit." : "No new questions match this selection. Choose more content or switch to Whole topics.");
       return;
     }
     if(usesQuestions && !await staff.save(finalResult))return;
-    if(usesQuestions && finalResult.length < requested){staff.notify(`This starter has ${finalResult.length} of ${requested} questions. Select more content, or click Generate starter again to choose repeats from the last starter.`);}
+    if(usesQuestions && finalResult.length < requested){staff.notify(`This starter has ${finalResult.length} of ${requested} ${offersQuestionReuse ? "questions" : "prompts"}. Select more content.`);}
     setGenerated(usesQuestions ? finalResult : []);
     setKeywordSet(usesQuestions ? [] : keywords.slice(0, activity === "back-to-back" ? requested : 16));
     setVisualSet(usesQuestions ? [] : visuals.slice(0, fixedPromptCounts["picture-prompts"]));
@@ -2104,18 +2116,27 @@ export default function Home() {
         </>}
       </section></div>}
 
-      <dialog ref={reviewDialog} className="class-setup repeat-dialog" data-class-history="true" aria-labelledby="repeat-title" onCancel={()=>setReviewOpen(false)}>
+      <dialog ref={reviewDialog} className="class-setup repeat-dialog" data-class-history="true" aria-labelledby="repeat-title" onCancel={()=>setReviewStep(null)}>
         <p className="eyebrow">{staff.className} · Last starter only</p>
-        <h2 id="repeat-title">Any questions to revisit?</h2>
-        <p>Choose any questions to repeat, or use new questions only.</p>
-        <div className="repeat-dialog-list">{lastQuestions.map(q=><article key={q.id}><label className="repeat-choice"><input type="checkbox" checked={repeatIds.includes(q.id||"")} disabled={staff.saving||(!repeatIds.includes(q.id||"")&&repeatIds.length>=questionLimit)} onChange={e=>toggleRepeat(q.id||"",e.target.checked)}/><span>{q.q}<small>{curriculumTopics.find(t=>t.id===q.topicId)?.name}</small></span></label><details><summary>Answer</summary>{q.a}</details></article>)}</div>
-        <p className="bank-note" role="status">{repeatIds.length} selected · up to {questionLimit} questions in this starter.</p>
-        <div className="repeat-dialog-actions">
-          <button type="button" onClick={()=>setReviewOpen(false)}>Cancel</button>
-          <button type="button" className="generate-button" disabled={staff.saving||!staff.ready} onClick={()=>void generate(lastQuestions.filter(q=>repeatIds.includes(q.id||"")))}>
-            {repeatIds.length ? "Include selected and generate" : "Use new questions only"}
-          </button>
-        </div>
+        <h2 id="repeat-title" tabIndex={-1}>{reviewStep === "pick" ? "Choose questions to reuse" : "Include any previous questions?"}</h2>
+        {reviewStep === "pick" ? <>
+          <p>Choose from this class’s last starter. Any remaining spaces use new questions.</p>
+          <div className="repeat-dialog-list">{lastQuestions.map(q=><article key={q.id}><label className="repeat-choice"><input type="checkbox" checked={repeatIds.includes(q.id||"")} disabled={staff.saving||(!repeatIds.includes(q.id||"")&&repeatIds.length>=questionLimit)} onChange={e=>toggleRepeat(q.id||"",e.target.checked)}/><span>{q.q}<small>{curriculumTopics.find(t=>t.id===q.topicId)?.name}</small></span></label><details><summary>Answer</summary>{q.a}</details></article>)}</div>
+          <p className="bank-note" role="status">{repeatIds.length} selected · up to {questionLimit} questions in this starter.</p>
+          <div className="repeat-dialog-actions">
+            <button type="button" onClick={()=>{setRepeatIds([]);setReviewStep("ask");}}>Back</button>
+            <button type="button" className="generate-button" disabled={staff.saving||!staff.ready} onClick={()=>void generate(lastQuestions.filter(q=>repeatIds.includes(q.id||"")))}>
+              {repeatIds.length ? "Include selected and generate" : "Use new questions only"}
+            </button>
+          </div>
+        </> : <>
+          <p>You can reuse questions from this class’s last starter or generate with new questions only.</p>
+          <div className="repeat-dialog-actions">
+            <button type="button" onClick={()=>setReviewStep(null)}>Cancel</button>
+            <button type="button" className="generate-button" disabled={staff.saving||!staff.ready} onClick={()=>void generate([])}>No, use new questions</button>
+            <button type="button" disabled={staff.saving||!staff.ready} onClick={()=>setReviewStep("pick")}>Yes, choose questions</button>
+          </div>
+        </>}
       </dialog>
 
       <div className="workspace" data-class-history="true" inert={showClassSetup}>
@@ -2172,7 +2193,7 @@ export default function Home() {
             ))}
           </div>
           {typeof year === "number" && year <= 10 && <label className="focus-option"><span>Learning focus</span><select value={focusId} disabled={nonQuestionActivities.includes(activity)&&!(["brain-dump","cops-robbers"].includes(activity)&&knowledgeFocus==="focused")} onChange={e=>{setFocusId(e.target.value);setGenerated([]);}}><option value="">All focuses in selected topics</option>{curriculumTopics.filter(t=>selected.includes(t.id)).map(t=><optgroup key={t.id} label={t.name}>{t.focuses?.map(f=><option key={f.id} value={f.id}>Focus {f.number}: {f.title}</option>)}</optgroup>)}</select></label>}
-          <p className="bank-note">Click Generate starter to choose any questions to repeat from this class’s last starter. The remaining questions will be new.</p>
+          {offersQuestionReuse && <p className="bank-note">When there are matching questions from this class’s last starter, you can choose whether to reuse them.</p>}
 
           <div className="divider" />
           <div className="step-heading">

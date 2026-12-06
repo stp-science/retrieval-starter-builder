@@ -56,7 +56,57 @@ for(const activity of activities)test(`2027 ${activity} generates the intended a
  const wordButton=document.querySelector('.export-actions .word-button');assert.ok(wordButton);assert.ok(document.querySelector('.export-actions .download-button'));
  await click(wordButton);const wordDeadline=Date.now()+5000;while(wordButton.disabled&&Date.now()<wordDeadline)await act(async()=>{await new Promise(r=>setTimeout(r,10));});assert.ok(dom.window.__downloads.some(name=>name.endsWith('.docx')),activity+' Word download');
  }finally{await teardown();}});
-test('repeat dialog waits for confirmation, contains only last starter and uses only selected repeats',async()=>{await setup();try{await selectLearning();const generate=()=>button('Generate starter',document.querySelector('.builder-panel'));await click(generate());const first=dom.window.__savedBatches.at(-1);assert.equal(first.length,8);await click(generate());const dialog=document.querySelector('.repeat-dialog');assert.ok(dialog.open);assert.equal(dom.window.__savedBatches.length,1);assert.equal(dialog.querySelectorAll('.repeat-dialog-list input:checked').length,0);assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,8);assert.equal(button('Use new questions only',dialog).disabled,false);await click(dialog.querySelector('.repeat-dialog-list input'));await click(button('Include selected and generate',dialog));assert.equal(dialog.open,false);const second=dom.window.__savedBatches.at(-1);assert.equal(second.length,8);assert.equal(second.filter(q=>first.some(old=>old.id===q.id)).length,1);await click(generate());assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,8);await click(button('Use new questions only',dialog));assert.equal(dialog.open,false);const third=dom.window.__savedBatches.at(-1);assert.equal(third.filter(q=>second.some(old=>old.id===q.id)).length,0);}finally{await teardown();}});
+test('previous questions are hidden until Yes, and No goes straight to new questions',async()=>{await setup();try{
+ await selectLearning();
+ const generate=()=>button('Generate starter',document.querySelector('.builder-panel'));
+ await click(generate());
+ const first=dom.window.__savedBatches.at(-1);assert.equal(first.length,8);
+ await click(generate());
+ const dialog=document.querySelector('.repeat-dialog');assert.ok(dialog.open);
+ assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,0);
+ assert.equal(dom.window.__savedBatches.length,1);
+ await click(button('Yes, choose questions',dialog));
+ assert.equal(dialog.querySelectorAll('.repeat-dialog-list input:checked').length,0);
+ assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,8);
+ await click(dialog.querySelector('.repeat-dialog-list input'));
+ await click(button('Back',dialog));
+ assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,0);
+ await click(button('Yes, choose questions',dialog));
+ assert.equal(dialog.querySelectorAll('.repeat-dialog-list input:checked').length,0);
+ await click(dialog.querySelector('.repeat-dialog-list input'));
+ await click(button('Include selected and generate',dialog));
+ assert.equal(dialog.open,false);
+ const second=dom.window.__savedBatches.at(-1);assert.equal(second.length,8);
+ assert.equal(second.filter(q=>first.some(old=>old.id===q.id)).length,1);
+ await click(generate());assert.ok(dialog.open);
+ await click(button('No, use new questions',dialog));assert.equal(dialog.open,false);
+ const third=dom.window.__savedBatches.at(-1);assert.equal(third.length,8);
+ assert.equal(third.filter(q=>second.some(old=>old.id===q.id)).length,0);
+}finally{await teardown();}});
+
+const promptOnly=new Set(['thinking-linking','brain-dump','cops-robbers','retrieval-relay','list-it','back-to-back','concept-map','picture-prompts','two-things']);
+for(const activity of activities)test(`reuse is offered only for eligible questions: ${activity}`,async()=>{await setup();try{
+ await selectLearning();
+ const generate=()=>button('Generate starter',document.querySelector('.builder-panel'));
+ await click(generate()); // Seed a class history before changing activity.
+ await click(document.querySelector(`[data-activity='${activity}']`));
+ const dialog=document.querySelector('.repeat-dialog');
+ await click(generate());
+ if(promptOnly.has(activity)){
+   assert.equal(dialog.open,false);
+   assert.ok(document.querySelector('.starter-sheet')?.classList.contains('activity-'+activity));
+   await click(generate()); // Includes a previously saved batch of focused concept prompts.
+   assert.equal(dialog.open,false);
+ }else{
+   if(dialog.open)await click(button('No, use new questions',dialog));
+   assert.ok(document.querySelector('.starter-sheet')?.classList.contains('activity-'+activity));
+   await click(generate());
+   assert.ok(dialog.open);
+   assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,0);
+   await click(button('Cancel',dialog));
+   assert.equal(dialog.open,false);
+ }
+}finally{await teardown();}});
 
 test('the reuse dialog closes before a save finishes and a failed save is shown by Generate',async()=>{await setup();try{
  await selectLearning();
@@ -64,7 +114,7 @@ test('the reuse dialog closes before a save finishes and a failed save is shown 
  await click(generate());await click(generate());
  const dialog=document.querySelector('.repeat-dialog');assert.ok(dialog.open);
  let release;dom.window.__blockSave=new Promise(resolve=>{release=resolve;});dom.window.__failSave=true;
- await click(button('Use new questions only',dialog));
+ await click(button('No, use new questions',dialog));
  assert.equal(dialog.open,false);
  assert.equal(dom.window.__savedBatches.length,1);
  await act(async()=>release());
@@ -79,7 +129,7 @@ test('running out of new questions closes the reuse dialog and leaves the previe
  for(let i=0;i<15;i++){
   await click(generate());
   const dialog=document.querySelector('.repeat-dialog');
-  if(dialog.open)await click(button('Use new questions only',dialog));
+  if(dialog.open)await click(button('No, use new questions',dialog));
   assert.equal(dialog.open,false);
   if(document.querySelector('.builder-panel .validation-note')?.textContent.startsWith('No new questions')){
    assert.ok(document.querySelector('.starter-sheet'));
