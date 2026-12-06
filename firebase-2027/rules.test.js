@@ -1,4 +1,4 @@
-import fs from 'node:fs';import test from 'node:test';import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';import {doc,setDoc,getDoc,getDocs,collection,updateDoc,deleteDoc,serverTimestamp} from 'firebase/firestore';
+import fs from 'node:fs';import test from 'node:test';import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';import {Timestamp,doc,setDoc,getDoc,getDocs,collection,updateDoc,deleteDoc,serverTimestamp} from 'firebase/firestore';
 const env=await initializeTestEnvironment({projectId:'demo-stp-retrieval',firestore:{rules:fs.readFileSync(new URL('./firestore.rules',import.meta.url),'utf8')}});
 const claims={email:'teacher@stpeters.school.nz',email_verified:true,firebase:{sign_in_provider:'google.com'}};
 const db=env.authenticatedContext('teacher-a',claims).firestore();const path='teachers/teacher-a/classes/7sci/questions/y7-u01-f1-k01';
@@ -12,6 +12,10 @@ test('senior class and namespaced history remain owner-only',async()=>{
  const question=doc(db,classRef.path+'/questions/senior-y12-y12-physics-mechanics-abc');
  await assertSucceeds(setDoc(classRef,{name:'12 Physics',year:12}));
  await assertSucceeds(setDoc(question,{count:1,lastUsed:serverTimestamp(),revisit:false}));
+ const imported=doc(db,classRef.path+'/questions/senior-y12-y12-physics-mechanics-import');
+ await assertSucceeds(setDoc(imported,{count:4,lastUsed:Timestamp.fromMillis(1700000000000),revisit:true}));
+ await assertFails(setDoc(imported,{count:9,lastUsed:Timestamp.fromMillis(1700000001000),revisit:false}));
+ await assertFails(setDoc(doc(db,classRef.path+'/questions/senior-y12-future'),{count:4,lastUsed:Timestamp.fromMillis(4102444800000),revisit:false}));
  await assertFails(setDoc(doc(db,classRef.path+'/questions/senior-y14-invalid'),{count:1,lastUsed:serverTimestamp(),revisit:false}));
  const other=env.authenticatedContext('teacher-b',claims).firestore();
  await assertFails(getDoc(doc(other,question.path)));

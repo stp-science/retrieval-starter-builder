@@ -21,6 +21,35 @@ export async function connect(onUser,onHistory,onError,getClass,onClasses=()=>{}
   login:()=>{const p=new authSdk.GoogleAuthProvider();p.setCustomParameters({hd:schoolDomain,prompt:'select_account'});return authSdk.signInWithPopup(auth,p);},
   logout:()=>authSdk.signOut(auth),watch,dispose:()=>{stop();unauth();},
   async addClass(name,year){if(!user)throw Error('Sign in first.');const key=encodeURIComponent(name.trim().toLowerCase().replace(/\s+/g,' '));await dbSdk.setDoc(dbSdk.doc(db,'teachers',user.uid,'classes',key),{name,year});},
+  async importSeniorClass(name,year,history){
+   if(!user||![11,12,13].includes(year))throw Error('Sign in to import a senior class.');
+   if(!history||typeof history!=='object'||Array.isArray(history))throw Error('The saved history format was not recognised.');
+   const uid=user.uid,key=encodeURIComponent(name.trim().toLowerCase().replace(/\s+/g,' '));
+   const classRef=dbSdk.doc(db,'teachers',uid,'classes',key);
+   const entries=Object.entries(history).map(([id,h])=>{
+    if(!/^senior-y(11|12|13)-[a-z0-9-]{1,100}$/.test(id)||!h||!Number.isInteger(h.count)||h.count<0||h.count>100000||typeof h.revisit!=='boolean'||(h.count>0&&(!Number.isSafeInteger(h.lastUsed)||h.lastUsed<=0)))throw Error('The saved history contains an invalid record.');
+    return [dbSdk.doc(db,'teachers',uid,'classes',key,'questions',id),{count:h.count,lastUsed:h.count?dbSdk.Timestamp.fromMillis(h.lastUsed):null,revisit:h.revisit}];
+   });
+   await dbSdk.runTransaction(db,async tx=>{
+    const current=await tx.get(classRef);
+    if(current.exists()){if(current.data().year!==year)throw Error('An account class with this name is already assigned to a different year.');}
+    else tx.set(classRef,{name,year});
+   });
+   let keptCloud=0;
+   for(let i=0;i<entries.length;i+=100){
+    if(user?.uid!==uid)throw Error('Sign back in with the same account to finish.');
+    const batch=entries.slice(i,i+100);
+    keptCloud+=await dbSdk.runTransaction(db,async tx=>{
+     const current=await Promise.all(batch.map(([ref])=>tx.get(ref)));let overlaps=0;
+     batch.forEach(([ref,entry],j)=>{
+      if(!current[j].exists())tx.set(ref,entry);
+      else{const old=current[j].data();if(old.count!==entry.count||old.revisit!==entry.revisit||(old.lastUsed?.toMillis()||0)!==(entry.lastUsed?.toMillis()||0))overlaps++;}
+     });
+     return overlaps;
+    });
+   }
+   return {keptCloud};
+  },
   async deleteClass(name){if(!user)throw Error('Sign in first.');const uid=user.uid,key=encodeURIComponent(name.trim().toLowerCase().replace(/\s+/g,' '));const records=await dbSdk.getDocs(dbSdk.collection(db,'teachers',uid,'classes',key,'questions'));for(let i=0;i<records.docs.length;i+=450){const batch=dbSdk.writeBatch(db);records.docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));await batch.commit();}await dbSdk.deleteDoc(dbSdk.doc(db,'teachers',uid,'classes',key));},
   async save(ids,flag=null){
    if(!user)throw Error('Sign in to save your history.');

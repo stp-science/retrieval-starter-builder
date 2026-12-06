@@ -31,11 +31,12 @@ service cloud.firestore {
     request.resource.data.year is int && request.resource.data.year in [7, 8, 9, 10, 11, 12, 13];
   }
   match /teachers/{uid}/classes/{classId}/questions/{questionId} {
-   function validPath() { return classId.size() > 0 && classId.size() <= 180 && (questionId.matches('y(7|8|9|10)-u[0-9]{2}-f[0-9]+-[ks][0-9]+') || questionId.matches('senior-y(11|12|13)-[a-z0-9-]{1,100}')); }
+   function isSeniorQuestion() { return questionId.matches('senior-y(11|12|13)-[a-z0-9-]{1,100}'); }
+   function validPath() { return classId.size() > 0 && classId.size() <= 180 && (questionId.matches('y(7|8|9|10)-u[0-9]{2}-f[0-9]+-[ks][0-9]+') || isSeniorQuestion()); }
    allow read: if isOwner(uid);
    allow create: if isOwner(uid) && validPath() && isValidHistory(request.resource.data) &&
     ((request.resource.data.count == 1 && request.resource.data.lastUsed == request.time) ||
-     (request.resource.data.count == 0 && request.resource.data.lastUsed == null));
+     (request.resource.data.count == 0 && request.resource.data.lastUsed == null) || isSeniorQuestion());
    allow update: if isOwner(uid) && validPath() && isValidHistory(request.resource.data) &&
     ((request.resource.data.count == resource.data.count + 1 && request.resource.data.lastUsed == request.time && request.resource.data.revisit == resource.data.revisit) ||
      (request.resource.data.count == resource.data.count && request.resource.data.lastUsed == resource.data.lastUsed));
