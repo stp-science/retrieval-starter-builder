@@ -1,1 +1,2882 @@
-{"remove":[],"replace":[],"add":[]}
+{
+ "remove": [
+  {
+   "topic": "y10-u25",
+   "q": "Is a solution at pH 3 acidic or alkaline?"
+  },
+  {
+   "topic": "y10-u25",
+   "q": "Name the two products of complete hydrocarbon combustion."
+  },
+  {
+   "topic": "y10-u26",
+   "q": "What do waves transfer overall: energy or matter?"
+  },
+  {
+   "topic": "y10-u27",
+   "q": "Is human height determined by nutrition alone?"
+  },
+  {
+   "topic": "y10-u27",
+   "q": "Is human height an example of continuous variation or distinct categories?"
+  },
+  {
+   "topic": "y10-u28",
+   "q": "Name the two organs that form the central nervous system."
+  },
+  {
+   "topic": "y10-u28",
+   "q": "Put receptor, effector, central nervous system and sensory neuron in order before a response, including a motor neuron."
+  },
+  {
+   "topic": "y10-u29",
+   "q": "What happens to pressure in a liquid as depth increases?"
+  },
+  {
+   "topic": "y10-u29",
+   "q": "Does water pressure act only downwards?"
+  },
+  {
+   "topic": "y10-u29",
+   "q": "How can a small input force produce a larger output force in a hydraulic system?"
+  },
+  {
+   "topic": "y10-u29",
+   "q": "What is the direction of an object’s weight?"
+  },
+  {
+   "topic": "y10-u31",
+   "q": "What is Earth’s crust and rigid upper mantle together called?"
+  },
+  {
+   "topic": "y10-u31",
+   "q": "Give one gradual Earth process and one sudden geological event."
+  },
+  {
+   "topic": "y10-u31",
+   "q": "Do all changes in Earth systems happen at the same rate?"
+  },
+  {
+   "topic": "y10-u31",
+   "q": "Can a few years of observation directly show every process operating over millions of years?"
+  },
+  {
+   "topic": "y7-u01",
+   "q": "Complete: Most ________ exists as solids, liquids, and gases."
+  },
+  {
+   "topic": "y7-u01",
+   "q": "Complete: ________ are held close together by attractive forces."
+  },
+  {
+   "topic": "y7-u03",
+   "q": "Complete: ________ can be compared using measured speeds."
+  },
+  {
+   "topic": "y7-u03",
+   "q": "Complete: ________ can remain constant, or it can change."
+  },
+  {
+   "topic": "y7-u03",
+   "q": "Complete: ________ describes how fast an object moves."
+  },
+  {
+   "topic": "y7-u04",
+   "q": "What is the basic unit of living organisms?"
+  },
+  {
+   "topic": "y7-u04",
+   "q": "Are all living things made of many cells?"
+  },
+  {
+   "topic": "y7-u04",
+   "q": "Are microorganisms always animals?"
+  },
+  {
+   "topic": "y7-u04",
+   "q": "Put cell, organ, tissue and organ system in order from smallest level to largest."
+  },
+  {
+   "topic": "y7-u05",
+   "q": "What is a producer?"
+  },
+  {
+   "topic": "y7-u06",
+   "q": "Do all individuals of a species have exactly the same traits?"
+  },
+  {
+   "topic": "y7-u07",
+   "q": "What rock type results when melted rock later cools and solidifies?"
+  },
+  {
+   "topic": "y7-u07",
+   "q": "Complete: The ________ is made up of minerals and rocks."
+  },
+  {
+   "topic": "y7-u08",
+   "q": "Should materials for a product be selected only by appearance?"
+  },
+  {
+   "topic": "y8-u09",
+   "q": "Which method separates an insoluble solid from a liquid?"
+  },
+  {
+   "topic": "y8-u09",
+   "q": "Are the substances in a mixture chemically bonded together?"
+  },
+  {
+   "topic": "y8-u09",
+   "q": "Can ordinary filter paper remove dissolved salt from water?"
+  },
+  {
+   "topic": "y8-u10",
+   "q": "Does every solid become more soluble as temperature rises?"
+  },
+  {
+   "topic": "y8-u11",
+   "q": "Do sexually produced offspring normally have exactly the same combination of traits?"
+  },
+  {
+   "topic": "y8-u12",
+   "q": "Why must a trait be heritable for natural selection to increase its frequency across generations?"
+  },
+  {
+   "topic": "y8-u12",
+   "q": "Does an individual evolve during its lifetime?"
+  },
+  {
+   "topic": "y8-u13",
+   "q": "How can a smaller force balance a larger force on a lever?"
+  },
+  {
+   "topic": "y8-u13",
+   "q": "A cyclist travels 60 m in 12 s. Calculate average speed."
+  },
+  {
+   "topic": "y8-u13",
+   "q": "Complete: ________ can be compared using measured speeds."
+  },
+  {
+   "topic": "y8-u13",
+   "q": "Complete: ________ includes describing its variables and their units, the context for the data, and the visualisation’s key features:"
+  },
+  {
+   "topic": "y8-u13",
+   "q": "Complete: its spread (how spread the data is from the minimum to the maximum value, and the numerical value of the ________)"
+  },
+  {
+   "topic": "y8-u14",
+   "q": "Does light need to enter your eyes for you to see an object?"
+  },
+  {
+   "topic": "y8-u14",
+   "q": "Does a lamp need to reflect light from another object to be seen directly?"
+  },
+  {
+   "topic": "y8-u14",
+   "q": "Does the image of a book in a mirror mean the book is physically behind the mirror?"
+  },
+  {
+   "topic": "y8-u14",
+   "q": "Does refraction require light to pass from one medium into another?"
+  },
+  {
+   "topic": "y8-u14",
+   "q": "Can refraction occur at an air–glass boundary?"
+  },
+  {
+   "topic": "y8-u15",
+   "q": "Why do the Moon’s phases change as it orbits Earth?"
+  },
+  {
+   "topic": "y8-u15",
+   "q": "Does the Moon physically change shape during its phase cycle?"
+  },
+  {
+   "topic": "y8-u15",
+   "q": "Is a month-long phase cycle a random pattern or a repeating pattern?"
+  },
+  {
+   "topic": "y8-u16",
+   "q": "Does chewing alone break large molecules into smaller molecules?"
+  },
+  {
+   "topic": "y8-u16",
+   "q": "How is absorption different from digestion?"
+  },
+  {
+   "topic": "y8-u16",
+   "q": "Do absorbed nutrients stay permanently in the small intestine?"
+  },
+  {
+   "topic": "y9-u17",
+   "q": "How many elements are currently recognised in the periodic table?"
+  },
+  {
+   "topic": "y9-u17",
+   "q": "How many atoms in total are in one H₂O molecule?"
+  },
+  {
+   "topic": "y9-u19",
+   "q": "How many elements are currently known?"
+  },
+  {
+   "topic": "y9-u20",
+   "q": "What happens to the velocity of an object when its net force is zero?"
+  },
+  {
+   "topic": "y9-u20",
+   "q": "Complete: Force is measured in newtons (N), named for Isaac ________ who developed laws of motion."
+  },
+  {
+   "topic": "y9-u20",
+   "q": "A 2 kg trolley accelerates at 3 m/s². What net force acts on it?"
+  },
+  {
+   "topic": "y9-u20",
+   "q": "Why does sharpening an axe help it cut?"
+  },
+  {
+   "topic": "y9-u21",
+   "q": "Why can one lamp stay lit when another lamp in a different parallel branch breaks?"
+  },
+  {
+   "topic": "y9-u21",
+   "q": "What unit is used for energy?"
+  },
+  {
+   "topic": "y9-u22",
+   "q": "Do bacterial cells have a nucleus enclosing their genetic material?"
+  },
+  {
+   "topic": "y9-u22",
+   "q": "What is the key difference between prokaryotic and eukaryotic genetic material location?"
+  },
+  {
+   "topic": "y9-u23",
+   "q": "Is every disease caused by a pathogen?"
+  },
+  {
+   "topic": "y9-u23",
+   "q": "How does vaccination help protect against later infection?"
+  },
+  {
+   "topic": "y9-u24",
+   "q": "In which direction does net diffusion occur across a concentration gradient?"
+  }
+ ],
+ "replace": [
+  {
+   "topic": "y10-u25",
+   "q": "Complete: Acids may taste sour and can be ________, while bases may taste bitter, feel slippery, and can also be corrosive.",
+   "newQ": "Complete: Acids may taste ________, while bases may taste bitter and feel slippery.",
+   "newA": "sour"
+  },
+  {
+   "topic": "y10-u25",
+   "q": "Complete: Common acids include hydrochloric, sulfuric, and nitric ________, while common bases include metal oxides, hydroxides, carbonates, bicarbonates, and ammonia.",
+   "newQ": "Complete: Common acids include hydrochloric, sulfuric and ________ acid.",
+   "newA": "nitric"
+  },
+  {
+   "topic": "y10-u25",
+   "q": "Complete: ________ are called alkalis.",
+   "newQ": "Complete: Bases that dissolve in water are called ________.",
+   "newA": "alkalis"
+  },
+  {
+   "topic": "y10-u25",
+   "q": "Complete: ________ is: below 7 is acidic, 7 is neutral, above 7 is alkaline; lower pH means more acidic.",
+   "newQ": "Complete: A pH below 7 is acidic, 7 is neutral and above 7 is ________.",
+   "newA": "alkaline"
+  },
+  {
+   "topic": "y10-u25",
+   "q": "Complete: Indicators are used to identify acidity or alkalinity (e.g. litmus, universal ________), with a universal indicator showing a colour spectrum across pH values.",
+   "newQ": "Complete: Universal indicator shows a ________ of colours across the pH scale.",
+   "newA": "spectrum"
+  },
+  {
+   "topic": "y10-u26",
+   "q": "Can sound travel through a vacuum?",
+   "newQ": "Why can sound not travel through a vacuum?",
+   "newA": "A vacuum has no particles to vibrate; sound is a mechanical wave that needs a medium."
+  },
+  {
+   "topic": "y10-u26",
+   "q": "Complete: ________ is generally fastest in solids, slower in liquids, and slowest in gases.",
+   "newQ": "Complete: Sound generally travels fastest in ________, slower in liquids and slowest in gases.",
+   "newA": "solids"
+  },
+  {
+   "topic": "y10-u26",
+   "q": "Do radio waves and visible light travel at different speeds in a vacuum?",
+   "newQ": "How does the speed of radio waves in a vacuum compare with the speed of visible light?",
+   "newA": "They are the same; all electromagnetic waves travel at the same speed in a vacuum."
+  },
+  {
+   "topic": "y10-u27",
+   "q": "What type of variable places blood groups into distinct groups?",
+   "newQ": "What type of variation places blood groups into distinct groups?",
+   "newA": "Discrete (categorical) variation"
+  },
+  {
+   "topic": "y10-u30",
+   "q": "Are visible clouds made of water vapour?",
+   "newQ": "What are visible clouds made of?",
+   "newA": "Tiny liquid water droplets and/or ice crystals (not water vapour, which is invisible)."
+  },
+  {
+   "topic": "y10-u31",
+   "q": "Can earthquakes occur at all three main types of plate boundary?",
+   "newQ": "At which types of plate boundary do earthquakes occur?",
+   "newA": "All three: convergent, divergent and transform boundaries."
+  },
+  {
+   "topic": "y10-u31",
+   "q": "Must every volcano be located at a plate boundary?",
+   "newQ": "Apart from plate boundaries, where can volcanoes form?",
+   "newA": "At hotspots and other intraplate locations."
+  },
+  {
+   "topic": "y10-u31",
+   "q": "Why should a geological hazard claim distinguish evidence from prediction?",
+   "newQ": "Why can a hazard map not give the exact date of the next earthquake?",
+   "newA": "It shows likelihood based on past patterns; when built-up stress will be released cannot be precisely predicted."
+  },
+  {
+   "topic": "y7-u01",
+   "q": "Complete: ________ are held close together by attractive forces. In gases they are far apart with only weak attractions.",
+   "newQ": "Complete: In a ________, particles are far apart with only weak attractions between them.",
+   "newA": "gas"
+  },
+  {
+   "topic": "y7-u01",
+   "q": "Does melting change the type of particles in a substance?",
+   "newQ": "What stays the same about the particles themselves when a substance melts?",
+   "newA": "Their size, shape and type stay the same; only their arrangement and spacing change."
+  },
+  {
+   "topic": "y7-u01",
+   "q": "When a solid expands, do its individual particles become bigger?",
+   "newQ": "What happens to the size of individual particles when a solid expands?",
+   "newA": "Nothing; particle size stays the same. The spacing between particles increases."
+  },
+  {
+   "topic": "y7-u02",
+   "q": "In conduction, does the material itself travel from the hot end to the cold end?",
+   "newQ": "In conduction, what passes from the hot end to the cold end of a metal rod?",
+   "newA": "Thermal energy, passed between particles; the metal itself does not move."
+  },
+  {
+   "topic": "y7-u02",
+   "q": "Complete: ________ can be visualised through a time-series graph.",
+   "newQ": "Complete: Temperatures recorded at regular times can be shown on a ________ graph.",
+   "newA": "time-series"
+  },
+  {
+   "topic": "y7-u03",
+   "q": "Complete: ________ is reported using units such as metres per second (m/s) or kilometres per hour (km/h).",
+   "newQ": "Complete: Speed can be reported in metres per second (m/s) or kilometres per ________ (km/h).",
+   "newA": "hour"
+  },
+  {
+   "topic": "y7-u03",
+   "q": "Complete: A seesaw becomes unbalanced when one side produces a greater turning effect than the other (e.g. a heavier person sitting farther from the ________).",
+   "newQ": "Complete: A seesaw becomes unbalanced when one side produces a greater ________ than the other.",
+   "newA": "turning effect"
+  },
+  {
+   "topic": "y7-u03",
+   "q": "Can an object keep moving when the forces on it are balanced?",
+   "newQ": "What happens to the motion of a moving object when the forces on it are balanced?",
+   "newA": "It keeps moving at the same speed in the same direction."
+  },
+  {
+   "topic": "y7-u05",
+   "q": "Complete: Organisms in an ecosystem are interdependent and have roles that cycle matter and transfer energy through the system, which include the following categories: a producer makes glucose (a carbohydrate) through photosynthesis; a consumer is an organism that obtains energy and nutrients by feeding on producers or other consumers; a ________ breaks down dead organisms and waste materials, releasing nutrients back into the ecosystem.",
+   "newQ": "Complete: A ________ breaks down dead organisms and waste materials, releasing nutrients back into the ecosystem.",
+   "newA": "decomposer"
+  },
+  {
+   "topic": "y7-u05",
+   "q": "Complete: There are a range of ways to describe relationships between organisms in an ecosystem, which include the following categories: a predator is an organism that hunts and eats other organisms; prey are organisms that are hunted and eaten by predators; in ________, when two organisms benefit from helping each other (e.g. bees and flowers); in parasitism, when one organism benefits while the other is harmed (e.g. fleas on a dog).",
+   "newQ": "Complete: In ________, two organisms both benefit from helping each other (e.g. bees and flowers).",
+   "newA": "mutualism"
+  },
+  {
+   "topic": "y7-u06",
+   "q": "Complete: ________ have adaptations for obtaining resources (e.g. beaks for feeding, roots for accessing water), avoiding hazards (e.g. camouflage, spines, defensive behaviours), and reproducing in their environment (e.g. attracting mates, dispersing seeds, caring for offspring).",
+   "newQ": "Complete: Camouflage, spines and defensive behaviours are adaptations that help organisms avoid ________.",
+   "newA": "hazards"
+  },
+  {
+   "topic": "y7-u06",
+   "q": "Complete: ________ are suited to environments (e.g. webbed feet allow aquatic birds to swim or paddle).",
+   "newQ": "Complete: Webbed feet are an adaptation that allows aquatic birds to ________ or paddle.",
+   "newA": "swim"
+  },
+  {
+   "topic": "y7-u06",
+   "q": "Does building stronger muscles mean a person’s children inherit those stronger muscles?",
+   "newQ": "Why are muscles built up by exercise not passed on to a person’s children?",
+   "newA": "They are an acquired trait developed during the person’s lifetime, so they are not inherited."
+  },
+  {
+   "topic": "y7-u07",
+   "q": "Complete: Rocks are composed of one or more minerals combined. The types and arrangements of the minerals give rocks their different properties, including colour, texture, structure (e.g. the presence and composition of crystals or layering within the ________), and hardness.",
+   "newQ": "Complete: Rocks are composed of one or more ________ combined.",
+   "newA": "minerals"
+  },
+  {
+   "topic": "y7-u07",
+   "q": "Does a rock have to remain the same type forever?",
+   "newQ": "Why is the rock cycle described as a cycle?",
+   "newA": "Rocks keep changing from one type to another over time, with no fixed start or end."
+  },
+  {
+   "topic": "y8-u09",
+   "q": "How does a mixture differ from a compound?",
+   "newQ": "What does it mean to say the substances in a mixture are not chemically joined?",
+   "newA": "They keep their own properties and can be separated by physical methods."
+  },
+  {
+   "topic": "y8-u09",
+   "q": "Complete: ________ can be made of the same or different states of matter.",
+   "newQ": "Complete: Mixtures can be made of the same or different ________ of matter.",
+   "newA": "states"
+  },
+  {
+   "topic": "y8-u09",
+   "q": "What is the liquid that dissolves a solute called?",
+   "newQ": "In which part of distillation apparatus does water vapour turn back into liquid water?",
+   "newA": "The condenser."
+  },
+  {
+   "topic": "y8-u09",
+   "q": "What remains in the original flask when a non-volatile solute solution is distilled?",
+   "newQ": "When salt water is distilled, what is left behind in the original flask?",
+   "newA": "Salt (the dissolved solid)."
+  },
+  {
+   "topic": "y8-u10",
+   "q": "Complete: Concentration is the amount of a solute present in a certain volume of ________.",
+   "newQ": "Complete: ________ is the amount of a solute present in a certain volume of solvent.",
+   "newA": "Concentration"
+  },
+  {
+   "topic": "y8-u10",
+   "q": "Complete: Adding more solute to the same volume of ________ increases concentration while it continues to dissolve; adding more solvent makes the solution more dilute.",
+   "newQ": "Complete: Adding more solute to the same volume of solvent increases concentration while it continues to dissolve; adding more solvent makes the solution more ________.",
+   "newA": "dilute"
+  },
+  {
+   "topic": "y8-u10",
+   "q": "Name two substances whose identities can affect solubility.",
+   "newQ": "Solubility depends on which two substances?",
+   "newA": "The solute and the solvent."
+  },
+  {
+   "topic": "y8-u10",
+   "q": "Can a gas be a solute in a liquid?",
+   "newQ": "Name a gas that is dissolved in fizzy drinks.",
+   "newA": "Carbon dioxide."
+  },
+  {
+   "topic": "y8-u10",
+   "q": "Complete: ________ can dissolve in liquids. At the same pressure, many gases become less soluble in water as temperature increases; warming can promote gas release.",
+   "newQ": "Complete: At the same pressure, many gases become ________ soluble in water as temperature increases.",
+   "newA": "less"
+  },
+  {
+   "topic": "y8-u10",
+   "q": "Does stirring necessarily increase the final amount of salt that can dissolve?",
+   "newQ": "What effect does stirring have on the final amount of salt that can dissolve at the same temperature?",
+   "newA": "None; it only makes the salt dissolve faster."
+  },
+  {
+   "topic": "y8-u11",
+   "q": "Complete: ________ occurs when organisms develop reproductive ability (see Year 8 Health and Physical Education: Puberty).",
+   "newQ": "Complete: ________ is the stage when organisms develop reproductive ability.",
+   "newA": "Puberty"
+  },
+  {
+   "topic": "y8-u11",
+   "q": "Complete: ________ is regulated by hormones.",
+   "newQ": "Complete: Sperm production in males is regulated by ________.",
+   "newA": "hormones"
+  },
+  {
+   "topic": "y8-u12",
+   "q": "Can fossil organisms belong to groups that no longer exist?",
+   "newQ": "Give an example of an extinct group known from fossils.",
+   "newA": "Trilobites (or dinosaurs, moa)."
+  },
+  {
+   "topic": "y8-u12",
+   "q": "Can the accumulation of changes over long periods lead to new species?",
+   "newQ": "What can happen when trait changes build up in a population over a very long time?",
+   "newA": "New species can form from a shared ancestor."
+  },
+  {
+   "topic": "y8-u13",
+   "q": "Can an object move when the forces acting on it are balanced?",
+   "newQ": "What happens to a moving object when the forces on it are balanced?",
+   "newA": "It keeps moving at constant speed in a straight line."
+  },
+  {
+   "topic": "y8-u13",
+   "q": "What net force acts on an object moving at constant velocity?",
+   "newQ": "What is the net force on an object moving at constant speed in a straight line?",
+   "newA": "Zero."
+  },
+  {
+   "topic": "y8-u13",
+   "q": "A force changes an object’s direction without changing its speed. Has its motion changed?",
+   "newQ": "Name the two ways an unbalanced force can change an object's motion.",
+   "newA": "It can change its speed and/or its direction."
+  },
+  {
+   "topic": "y8-u13",
+   "q": "Complete: ________ is defined as the distance travelled per unit of time.",
+   "newQ": "Complete: Speed is the distance travelled per unit of ________.",
+   "newA": "time"
+  },
+  {
+   "topic": "y8-u13",
+   "q": "Complete: ________ is calculated by dividing distance by time.",
+   "newQ": "Complete: Speed is calculated by dividing ________ by time.",
+   "newA": "distance"
+  },
+  {
+   "topic": "y8-u13",
+   "q": "Complete: ________ is reported using units such as metres per second (m/s) or kilometres per hour (km/h).",
+   "newQ": "Complete: Speed can be reported in metres per second (m/s) or ________ per hour (km/h).",
+   "newA": "kilometres"
+  },
+  {
+   "topic": "y8-u14",
+   "q": "Is the Moon a source of its own visible light?",
+   "newQ": "Why is the Moon not a light source?",
+   "newA": "It does not make its own light; it reflects sunlight."
+  },
+  {
+   "topic": "y8-u16",
+   "q": "Why do digestive organs have different roles?",
+   "newQ": "Name an organ that helps digestion even though food does not pass through it.",
+   "newA": "The liver or the pancreas."
+  },
+  {
+   "topic": "y8-u16",
+   "q": "Can one digestive enzyme act equally well on every food molecule?",
+   "newQ": "What does it mean to say enzymes act on particular food molecules?",
+   "newA": "Each enzyme breaks down only certain types of food molecule."
+  },
+  {
+   "topic": "y8-u16",
+   "q": "Does enzyme activity stay the same under all conditions?",
+   "newQ": "Name one condition that affects how well a digestive enzyme works.",
+   "newA": "Temperature or acidity (pH)."
+  },
+  {
+   "topic": "y9-u17",
+   "q": "Why is the capital letter important in a chemical symbol?",
+   "newQ": "How are capital letters used when writing a two-letter chemical symbol such as Mg?",
+   "newA": "The first letter is a capital and the second letter is lower case."
+  },
+  {
+   "topic": "y9-u17",
+   "q": "Complete: ________ are classified as metals (left and centre of the periodic table) and non-metals (right of the table).",
+   "newQ": "Complete: Elements are classified as metals (left and centre of the periodic table) and ________ (right of the table).",
+   "newA": "non-metals"
+  },
+  {
+   "topic": "y9-u17",
+   "q": "Can a molecule be made from atoms of only one element?",
+   "newQ": "Give an example of a molecule made from atoms of only one element.",
+   "newA": "O₂, N₂ or H₂ (any one)."
+  },
+  {
+   "topic": "y9-u18",
+   "q": "How many carbon and oxygen atoms are in one CO₂ molecule?",
+   "newQ": "How many atoms of each element are in one NH₃ molecule?",
+   "newA": "One nitrogen atom and three hydrogen atoms."
+  },
+  {
+   "topic": "y9-u19",
+   "q": "Can the Moon be visible during the daytime?",
+   "newQ": "At what times of day can the Moon be observed?",
+   "newA": "During both daytime and night-time."
+  },
+  {
+   "topic": "y9-u19",
+   "q": "Complete: ________ have learned about space over time with improvements in technology and consensus in understanding (e.g. basic visual observation, telescopes, autonomous and human operated space exploration).",
+   "newQ": "Complete: Humans have learned about space over time with improvements in technology (e.g. basic visual observation, ________, autonomous and human operated space exploration).",
+   "newA": "telescopes"
+  },
+  {
+   "topic": "y9-u19",
+   "q": "Complete: ________ have allowed humans to determine conditions and surfaces of other objects within the Solar System by analysing emitted electromagnetic radiation.",
+   "newQ": "Complete: Technological advances have allowed humans to determine conditions and surfaces of other objects within the Solar System by analysing emitted ________ radiation.",
+   "newA": "electromagnetic"
+  },
+  {
+   "topic": "y9-u20",
+   "q": "Complete: A position–time (x-t) graph shows how an object’s position changes over time, which includes the following features: a straight line on an x-t graph shows constant speed; a steeper straight line on an x-t graph shows a higher speed than a less steep line; a curved line on an x-t graph shows that an object’s speed is changing (e.g. acceleration); a horizontal line on an x-t graph shows that an object is ________.",
+   "newQ": "Complete: A curved line on a position–time graph shows that an object's ________ is changing.",
+   "newA": "speed"
+  },
+  {
+   "topic": "y9-u21",
+   "q": "Complete: ________ circuits have a single continuous path for current, where total resistance increases with additional, and a single break stops all current.",
+   "newQ": "Complete: ________ circuits have a single continuous path for current, and a single break stops all current.",
+   "newA": "Series"
+  },
+  {
+   "topic": "y9-u21",
+   "q": "Is energy created as charge travels through a circuit?",
+   "newQ": "As charge travels through a circuit, is energy created, destroyed or transferred?",
+   "newA": "Transferred (energy is conserved)."
+  },
+  {
+   "topic": "y9-u21",
+   "q": "Complete: ________ is a conserved, quantifiable property of a system that is expressed using a number and a unit (joules) and is calculated from other measurable quantities (e.g. force and distance when calculating work, mass and velocity when calculating kinetic energy) rather than directly measured.",
+   "newQ": "Complete: Energy is measured in ________ (J).",
+   "newA": "joules"
+  },
+  {
+   "topic": "y9-u21",
+   "q": "Complete: ________ is transferred between components in a circuit as electric charge moves and interacts with those components.",
+   "newQ": "Complete: Energy is transferred between components in a circuit as electric ________ moves and interacts with those components.",
+   "newA": "charge"
+  },
+  {
+   "topic": "y9-u21",
+   "q": "Complete: In circuits, ________ transfers are not fully efficient, as some energy is converted to thermal energy and lost out of the system.",
+   "newQ": "Complete: In circuits, energy transfers are not fully efficient, as some energy is converted to ________ energy and lost out of the system.",
+   "newA": "thermal"
+  },
+  {
+   "topic": "y9-u21",
+   "q": "Complete: ________ transfers in circuits can be represented using diagrams that show the quantities of energy transferred.",
+   "newQ": "Complete: Energy transfers in circuits can be represented using diagrams that show the ________ of energy transferred.",
+   "newA": "quantities"
+  },
+  {
+   "topic": "y9-u21",
+   "q": "Complete: ________ are used to generate electricity (e.g. turbines, solar panels). Note: In-depth understanding of electromagnetic induction is not expected at this level.",
+   "newQ": "Complete: Electricity can be generated using solar panels or ________ driven by wind, water or steam.",
+   "newA": "turbines"
+  },
+  {
+   "topic": "y9-u22",
+   "q": "Can a eukaryotic organism be single-celled?",
+   "newQ": "Give an example of a single-celled eukaryotic organism.",
+   "newA": "Yeast (or amoeba, paramecium)."
+  },
+  {
+   "topic": "y9-u22",
+   "q": "Do both animal and plant cells have a cell membrane?",
+   "newQ": "Name three structures found in both plant and animal cells.",
+   "newA": "Nucleus, cell membrane and cytoplasm (also mitochondria)."
+  },
+  {
+   "topic": "y9-u22",
+   "q": "Complete: ________ are eukaryotic cells with a cell membrane and cytoplasm that carry out specialised functions.",
+   "newQ": "Complete: Animal cells are ________ cells with a cell membrane and cytoplasm that carry out specialised functions.",
+   "newA": "eukaryotic"
+  },
+  {
+   "topic": "y9-u23",
+   "q": "Can a plant disease be infectious?",
+   "newQ": "Name an infectious plant disease found in New Zealand.",
+   "newA": "Myrtle rust"
+  },
+  {
+   "topic": "y9-u23",
+   "q": "Do antibodies and skin protect the body in exactly the same way?",
+   "newQ": "How does the way skin protects the body differ from the way antibodies protect it?",
+   "newA": "Skin is a non-specific physical barrier that keeps pathogens out; antibodies are made by white blood cells in an immune response to specific pathogens."
+  },
+  {
+   "topic": "y9-u23",
+   "q": "Are all microorganisms living on the body harmful?",
+   "newQ": "How can the microbiome help protect the body?",
+   "newA": "Helpful microorganisms take up space and resources, making it harder for pathogens to establish."
+  },
+  {
+   "topic": "y9-u24",
+   "q": "Does diffusion require particles to move only in one direction?",
+   "newQ": "What happens to particle movement once concentrations become equal?",
+   "newA": "Particles keep moving randomly, but there is no net movement."
+  },
+  {
+   "topic": "y9-u24",
+   "q": "Do plant cells carry out respiration?",
+   "newQ": "Which carry out respiration: plants, animals or both?",
+   "newA": "Both."
+  }
+ ],
+ "add": [
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f1",
+   "q": "What are the numbers placed in front of formulas to balance a chemical equation called?",
+   "a": "Coefficients",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f1",
+   "q": "When balancing a chemical equation, what part of a formula must never be changed?",
+   "a": "The subscripts inside the formula; only coefficients in front are changed.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f1",
+   "q": "Write the word equation for the reaction of sodium hydroxide with hydrochloric acid.",
+   "a": "Sodium hydroxide + hydrochloric acid → sodium chloride + water",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f2",
+   "q": "Apart from acids, which group of substances can also be corrosive?",
+   "a": "Bases (alkalis)",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f2",
+   "q": "Name two common laboratory acids.",
+   "a": "Any two of hydrochloric, sulfuric and nitric acid.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f3",
+   "q": "What is the chemical name for limewater?",
+   "a": "Calcium hydroxide solution",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f3",
+   "q": "Why does the mass of an open cup decrease when baking soda reacts with vinegar?",
+   "a": "Carbon dioxide gas is produced and escapes; no atoms are destroyed.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f4",
+   "q": "What product forms when hydrogen combines with oxygen?",
+   "a": "Water",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f4",
+   "q": "What product forms when sodium reacts with chlorine?",
+   "a": "Sodium chloride",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f4",
+   "q": "Why is sodium chloride an ionic compound?",
+   "a": "It forms from a metal (sodium) reacting with a non-metal (chlorine).",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f5",
+   "q": "What product forms when magnesium burns in oxygen?",
+   "a": "Magnesium oxide",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f5",
+   "q": "What condition causes incomplete combustion of a fuel?",
+   "a": "A limited supply of oxygen.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f5",
+   "q": "What products form when copper carbonate is heated strongly?",
+   "a": "Copper oxide and carbon dioxide.",
+   "difficulty": "stretch",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f6",
+   "q": "What products form when hydrochloric acid reacts with calcium carbonate?",
+   "a": "Calcium chloride, water and carbon dioxide.",
+   "difficulty": "stretch",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u25",
+   "focus": "y10-u25-f6",
+   "q": "What observation shows that a gas forms when an acid reacts with a metal carbonate?",
+   "a": "Fizzing or bubbles.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u26",
+   "focus": "y10-u26-f2",
+   "q": "In what unit is the volume (loudness) of sound measured?",
+   "a": "Decibels (dB)",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u26",
+   "focus": "y10-u26-f3",
+   "q": "Which electromagnetic waves are used in TV remote controls and thermal imaging cameras?",
+   "a": "Infrared",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u26",
+   "focus": "y10-u26-f3",
+   "q": "Which electromagnetic waves are used to make images of broken bones?",
+   "a": "X-rays",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u26",
+   "focus": "y10-u26-f4",
+   "q": "What is light being redirected in many directions by small particles called?",
+   "a": "Scattering",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u26",
+   "focus": "y10-u26-f4",
+   "q": "Why does a black object look black in white light?",
+   "a": "It absorbs all visible wavelengths and reflects very little light.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u26",
+   "focus": "y10-u26-f4",
+   "q": "What colour does a red object appear in pure green light?",
+   "a": "Black, because it absorbs green light and there is no red light to reflect.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u27",
+   "focus": "y10-u27-f3",
+   "q": "What is the complete set of genetic information in an organism called?",
+   "a": "Genome",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u27",
+   "focus": "y10-u27-f4",
+   "q": "What type of graph is suitable for continuous data such as height?",
+   "a": "Histogram",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u27",
+   "focus": "y10-u27-f4",
+   "q": "What type of graph is suitable for discrete data such as blood type?",
+   "a": "Bar graph",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u28",
+   "focus": "y10-u28-f3",
+   "q": "What type of feedback brings body temperature back towards its normal range?",
+   "a": "Negative feedback",
+   "difficulty": "stretch",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u29",
+   "focus": "y10-u29-f2",
+   "q": "When a hydraulic system multiplies force, what is the trade-off at the output piston?",
+   "a": "It moves a smaller distance; no energy is created.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u29",
+   "focus": "y10-u29-f3",
+   "q": "What is another name for buoyant force?",
+   "a": "Upthrust",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u29",
+   "focus": "y10-u29-f3",
+   "q": "Why can a heavy steel ship float?",
+   "a": "Its shape displaces a large volume of water, so the buoyant force can equal its weight.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f1",
+   "q": "Name a long-term store of water on Earth.",
+   "a": "Glaciers, ice sheets or groundwater.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f1",
+   "q": "Why is freshwater not unlimited even though water is recycled?",
+   "a": "The amount of water on Earth is finite, and much of it is held in long-term stores such as glaciers.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f1",
+   "q": "Name a process that forms a short loop in the water cycle through plants.",
+   "a": "Transpiration",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f2",
+   "q": "Where on Earth is heating by the Sun strongest?",
+   "a": "At the equator (0° latitude).",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f3",
+   "q": "What square frame is used to sample organisms in a set area?",
+   "a": "Quadrat",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f3",
+   "q": "What is a line along which samples are taken across a habitat called?",
+   "a": "Transect",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f3",
+   "q": "What type of plant is typical of hot, dry environments?",
+   "a": "Cacti",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f3",
+   "q": "Why might a sample taken only from the most convenient spot give a misleading result?",
+   "a": "It may not represent the whole ecosystem (sample bias).",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f5",
+   "q": "What does the word taiao mean?",
+   "a": "The natural world or environment.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f5",
+   "q": "Give one example of a natural sign that can indicate a seasonal change.",
+   "a": "For example, the flowering of kōwhai or the arrival of migratory birds.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f6",
+   "q": "What does increased infiltration mean for rainwater?",
+   "a": "More rainwater soaks into the soil instead of running off.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f6",
+   "q": "What Māori principle describes guardianship and protection of the environment?",
+   "a": "Kaitiakitanga",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y10-u30",
+   "focus": "y10-u30-f6",
+   "q": "How can draining a wetland affect biodiversity?",
+   "a": "It reduces water availability and habitat, so biodiversity can decrease.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u31",
+   "focus": "y10-u31-f2",
+   "q": "What is the belt of earthquakes and volcanoes around the edge of the Pacific Ocean called?",
+   "a": "The Pacific Ring of Fire",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y10-u31",
+   "focus": "y10-u31-f3",
+   "q": "Name a New Zealand mountain range raised by gradual plate movement.",
+   "a": "The Southern Alps",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u01",
+   "focus": "y7-u01-f3",
+   "q": "What changes about the particles when a solid melts?",
+   "a": "Their arrangement and the spacing between them; particles can move past each other.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u01",
+   "focus": "y7-u01-f3",
+   "q": "What instrument is used to measure mass in the laboratory?",
+   "a": "A balance (electronic scale).",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u01",
+   "focus": "y7-u01-f3",
+   "q": "Why does a puddle seem to lose mass as it evaporates, even though particles are not destroyed?",
+   "a": "Water particles escape into the air as water vapour, so they are no longer in the puddle.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u01",
+   "focus": "y7-u01-f4",
+   "q": "Why are small gaps left between sections of a bridge or railway track?",
+   "a": "To allow the metal to expand on hot days without buckling.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u01",
+   "focus": "y7-u01-f4",
+   "q": "What happens to the spacing between particles when a material contracts?",
+   "a": "It decreases.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u01",
+   "focus": "y7-u01-f4",
+   "q": "What happens to the number of particles in a material when it expands?",
+   "a": "It stays the same; no particles are added.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u01",
+   "focus": "y7-u01-f5",
+   "q": "Name one material that is denser as a solid than as a liquid.",
+   "a": "Wax or iron (most materials).",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u01",
+   "focus": "y7-u01-f5",
+   "q": "Why should a full glass bottle of water not be put in a freezer?",
+   "a": "The water expands as it freezes and can crack the bottle.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u01",
+   "focus": "y7-u01-f5",
+   "q": "For equal masses of water and ice, which quantity stays the same and which is larger for ice?",
+   "a": "Mass stays the same; ice has the larger volume.",
+   "difficulty": "stretch",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u02",
+   "focus": "y7-u02-f1",
+   "q": "Which has more thermal energy: a full bath of warm water or a cup of the same water at the same temperature?",
+   "a": "The bath, because it has more particles.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u02",
+   "focus": "y7-u02-f2",
+   "q": "How does convection transfer thermal energy in a pot of water being heated?",
+   "a": "Warmer water rises and cooler water sinks, forming a current that carries energy around.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u02",
+   "focus": "y7-u02-f2",
+   "q": "Why can thermal energy from the Sun reach Earth through space?",
+   "a": "It travels as radiation, which does not need particles.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f1",
+   "q": "What does the unit km/h stand for?",
+   "a": "Kilometres per hour",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f2",
+   "q": "What does a horizontal line on a distance–time graph show?",
+   "a": "The object is not moving (stationary).",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f2",
+   "q": "What does a straight sloping line on a distance–time graph show?",
+   "a": "The object is moving at a constant speed.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f2",
+   "q": "On a distance–time graph, what does a steeper line show?",
+   "a": "A greater speed.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f2",
+   "q": "What happens to a cyclist’s kinetic energy as they speed up?",
+   "a": "It increases.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f2",
+   "q": "Why should a journey time be measured several times?",
+   "a": "To spot unusual results and calculate a more reliable mean.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f2",
+   "q": "What is the median of the times 4, 7, 5, 9 and 6 s?",
+   "a": "6 s (sorted: 4, 5, 6, 7, 9).",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f3",
+   "q": "A kicked ball changes direction. Were the forces on it balanced or unbalanced?",
+   "a": "Unbalanced.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f3",
+   "q": "What diagram uses arrows to show the forces acting on one object?",
+   "a": "A force diagram (free body diagram).",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f3",
+   "q": "What happens to a stationary object when the forces on it are balanced?",
+   "a": "It stays still.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f4",
+   "q": "The same force pushes a 1 kg cart and a 5 kg cart. Which cart’s speed changes more?",
+   "a": "The 1 kg cart.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f4",
+   "q": "Why is a loaded supermarket trolley harder to stop than an empty one?",
+   "a": "It has more mass, so a larger force is needed for the same change in motion.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f4",
+   "q": "When comparing how mass affects a trolley’s change in motion, what must be kept the same?",
+   "a": "The size of the force (push).",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f4",
+   "q": "A truck and a small car brake with the same force. Which slows down more quickly?",
+   "a": "The small car, because it has less mass.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f4",
+   "q": "What unit is mass measured in?",
+   "a": "Kilograms (kg).",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f5",
+   "q": "When is a seesaw balanced?",
+   "a": "When the turning effects on each side of the pivot cancel.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f5",
+   "q": "How does moving a force farther from the pivot change its turning effect?",
+   "a": "The turning effect increases.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u03",
+   "focus": "y7-u03-f5",
+   "q": "A heavier person sits farther from the pivot than a lighter person. Which side of the seesaw goes down?",
+   "a": "The heavier person’s side.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u04",
+   "focus": "y7-u04-f1",
+   "q": "Why does a microscope image look different from a coloured textbook cell diagram?",
+   "a": "A diagram is a simplified model; the image shows what can actually be seen.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u04",
+   "focus": "y7-u04-f2",
+   "q": "What is a single-celled organism, too small to see without a microscope, called?",
+   "a": "Microorganism",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u04",
+   "focus": "y7-u04-f2",
+   "q": "Name one group of living things other than animals that is made of cells.",
+   "a": "Plants, fungi, algae or bacteria.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u04",
+   "focus": "y7-u04-f3",
+   "q": "Does a larger organism have larger cells or more cells?",
+   "a": "More cells.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u05",
+   "focus": "y7-u05-f3",
+   "q": "What is the decaying material from dead plants and animals in soil called?",
+   "a": "Organic matter",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u05",
+   "focus": "y7-u05-f3",
+   "q": "Which non-living part of soil comes from broken-down rock?",
+   "a": "Rock (mineral) particles.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u05",
+   "focus": "y7-u05-f3",
+   "q": "What fills the spaces between soil particles?",
+   "a": "Air and water.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u05",
+   "focus": "y7-u05-f4",
+   "q": "What square frame is placed on the ground to sample organisms?",
+   "a": "Quadrat",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u05",
+   "focus": "y7-u05-f4",
+   "q": "Why should several quadrats be sampled rather than just one?",
+   "a": "One sample may not represent the whole habitat.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u05",
+   "focus": "y7-u05-f4",
+   "q": "Why does finding two organisms together not prove that one causes the other to be there?",
+   "a": "A pattern shows they occur together, not the cause; other factors could explain it.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u06",
+   "focus": "y7-u06-f2",
+   "q": "Which graph type shows each group as one bar split into parts?",
+   "a": "Stacked bar graph",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u06",
+   "focus": "y7-u06-f3",
+   "q": "Why is surviving alone not enough for a trait to be passed on?",
+   "a": "The organism must also reproduce to pass the trait to offspring.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u06",
+   "focus": "y7-u06-f3",
+   "q": "Give one adaptation that helps an organism reproduce.",
+   "a": "Attracting mates, dispersing seeds or caring for offspring.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u06",
+   "focus": "y7-u06-f4",
+   "q": "Give one example of an acquired trait.",
+   "a": "A scar, a learned skill or muscles built by exercise.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u07",
+   "focus": "y7-u07-f2",
+   "q": "What process breaks rock into smaller pieces at Earth’s surface?",
+   "a": "Weathering",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u07",
+   "focus": "y7-u07-f2",
+   "q": "What process carries weathered rock pieces to a new place?",
+   "a": "Erosion",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u07",
+   "focus": "y7-u07-f2",
+   "q": "What two processes turn layers of sediment into sedimentary rock?",
+   "a": "Compaction and cementation.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y7-u07",
+   "focus": "y7-u07-f3",
+   "q": "Name two non-living components of soil.",
+   "a": "Rock particles, air and water.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u07",
+   "focus": "y7-u07-f3",
+   "q": "Why are fossils usually found in sedimentary rock?",
+   "a": "Organisms are buried in sediment, which later becomes sedimentary rock.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u07",
+   "focus": "y7-u07-f4",
+   "q": "Why are some volcanic rocks chosen as hāngī stones?",
+   "a": "They can be heated strongly without cracking and they hold heat well.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u07",
+   "focus": "y7-u07-f4",
+   "q": "Why was pounamu valued for making tools?",
+   "a": "It is very hard and tough and can be ground to a sharp edge.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y7-u07",
+   "focus": "y7-u07-f4",
+   "q": "Why is crushed limestone spread on farmland?",
+   "a": "To reduce soil acidity.",
+   "difficulty": "stretch",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u09",
+   "focus": "y8-u09-f1",
+   "q": "What is the separation method where insoluble particles are left to sink to the bottom of a liquid?",
+   "a": "Settling",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u09",
+   "focus": "y8-u09-f1",
+   "q": "Give an example of a mixture made of two different states of matter.",
+   "a": "Sand and water (solid in liquid), or any correct example such as air bubbles in water.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u09",
+   "focus": "y8-u09-f2",
+   "q": "When salt water is evaporated, why is the salt left behind?",
+   "a": "Only the water evaporates; the dissolved salt does not evaporate with it.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u09",
+   "focus": "y8-u09-f2",
+   "q": "Put these steps in order to recover both sand and salt from a mixture: filter, evaporate, add water and stir.",
+   "a": "Add water and stir, filter, evaporate.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u09",
+   "focus": "y8-u09-f2",
+   "q": "Why might the total recovered mass of sand and salt be less than the starting mass?",
+   "a": "Some material is lost during the method (e.g. left on filter paper or spitting during evaporation); matter is not destroyed.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u09",
+   "focus": "y8-u09-f2",
+   "q": "Why must the sand–salt mixture be stirred in water before filtering?",
+   "a": "To dissolve the salt so it passes through the filter while the sand is trapped.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u09",
+   "focus": "y8-u09-f3",
+   "q": "What is the furthest point reached by the solvent on chromatography paper called?",
+   "a": "Solvent front",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f1",
+   "q": "What word describes a solution with a large amount of solute in a given volume?",
+   "a": "Concentrated",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f1",
+   "q": "What happens to the total amount of dissolved solute when water is added to a solution?",
+   "a": "It stays the same; only the concentration decreases.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f2",
+   "q": "What word describes a solution that can still dissolve more solute at that temperature?",
+   "a": "Unsaturated",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f2",
+   "q": "Why is a concentrated solution not necessarily saturated?",
+   "a": "It may still be able to dissolve more solute at that temperature.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f2",
+   "q": "What is the undissolved solid left in a saturated solution called?",
+   "a": "Excess solute",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f3",
+   "q": "Which variable is plotted on the horizontal axis of a solubility curve?",
+   "a": "Temperature",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f3",
+   "q": "What does a point on a solubility curve show?",
+   "a": "The maximum mass of solute that dissolves in the stated amount of solvent at that temperature.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f3",
+   "q": "If more solute is added than the solubility curve allows at that temperature, what will be seen?",
+   "a": "Undissolved solid remains.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f3",
+   "q": "Why is a solubility curve not a time-series graph?",
+   "a": "Its horizontal axis is temperature, not time.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f3",
+   "q": "What should you do with an unusual point before drawing a trend on a solubility graph?",
+   "a": "Check it and repeat the measurement if possible.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f4",
+   "q": "Where does the solid in crystals that form on cooling come from?",
+   "a": "Solute that was already dissolved in the solution; no new solute is made.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f4",
+   "q": "Why do more bubbles escaping from warm fizzy water not by themselves measure gas solubility?",
+   "a": "Bubbles show gas leaving, but other factors (e.g. shaking, time) affect release; it does not measure how much can dissolve.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f4",
+   "q": "Why can fish struggle when river water becomes much warmer?",
+   "a": "Warmer water holds less dissolved oxygen.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f5",
+   "q": "In an investigation of dissolving speed, what is the measured outcome?",
+   "a": "The time taken for the solute to dissolve.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f5",
+   "q": "Which measure of centre is less affected by one unusually slow dissolving time?",
+   "a": "Median",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f5",
+   "q": "Calculate the range of the dissolving times 40 s, 46 s and 52 s.",
+   "a": "12 s",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f5",
+   "q": "Why do smaller grains dissolve faster than larger grains?",
+   "a": "More of their surface is in contact with the solvent.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u10",
+   "focus": "y8-u10-f5",
+   "q": "Name one variable to keep the same when comparing dissolving times for two grain sizes.",
+   "a": "Temperature, volume of water, mass of solute or amount of stirring.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u11",
+   "focus": "y8-u11-f1",
+   "q": "How do offspring from asexual reproduction compare genetically with their parent?",
+   "a": "They are genetically identical to the parent.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u11",
+   "focus": "y8-u11-f1",
+   "q": "Give one example of an organism that can reproduce asexually.",
+   "a": "E.g. strawberry plant (runners), potato, bacteria, yeast.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u11",
+   "focus": "y8-u11-f1",
+   "q": "Why does a species need reproduction even though not every individual reproduces?",
+   "a": "Without new offspring the species would die out as individuals die.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u11",
+   "focus": "y8-u11-f2",
+   "q": "How is a foetus different from an embryo?",
+   "a": "A foetus is the later stage, after the organs have formed, when it mainly grows; an embryo is the earlier stage when organs begin to form.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u11",
+   "focus": "y8-u11-f3",
+   "q": "What are the specific tissues a hormone acts on called?",
+   "a": "Target tissues",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u11",
+   "focus": "y8-u11-f3",
+   "q": "Which organ releases an egg during ovulation?",
+   "a": "Ovary",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u11",
+   "focus": "y8-u11-f4",
+   "q": "How is pollination different from fertilisation in flowering plants?",
+   "a": "Pollination is the transfer of pollen to the stigma; fertilisation is the joining of male and female gametes.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u11",
+   "focus": "y8-u11-f4",
+   "q": "Give one way seeds can be dispersed.",
+   "a": "Wind, water, animals, or bursting pods.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u11",
+   "focus": "y8-u11-f4",
+   "q": "How is a fungal spore different from a seed?",
+   "a": "A seed contains a young plant and a food store; a spore is much smaller and simpler, with no embryo.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f1",
+   "q": "Give an example of a living animal similar to organisms found as fossils.",
+   "a": "Crocodiles",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f1",
+   "q": "What does 'theory' mean in science?",
+   "a": "A well-tested explanation supported by lots of evidence, not just a guess.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f1",
+   "q": "What two things can scientists infer from a fossil?",
+   "a": "The organism's structure and its likely environment.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f2",
+   "q": "Give a New Zealand example of variation within a species.",
+   "a": "Differences in head and jaw size of male wētā.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f2",
+   "q": "What shape is a distribution whose two tails taper at the same rate?",
+   "a": "Symmetrical",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f2",
+   "q": "Why does one individual surviving not show that a population has evolved?",
+   "a": "Evolution is a change in inherited trait frequency in a population over generations, not one individual's survival.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f3",
+   "q": "Name the three New Zealand parrots that evolved from a shared ancestor.",
+   "a": "Kākā, kea and kākāpō.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f3",
+   "q": "Why is it wrong to say humans evolved from the monkeys alive today?",
+   "a": "Humans and modern monkeys share a common ancestor; both have evolved from it.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f4",
+   "q": "Give one human activity that can cause environmental change leading to extinction.",
+   "a": "Habitat destruction, hunting, or introducing predators.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f4",
+   "q": "What is the protection of species and habitats to prevent extinction called?",
+   "a": "Conservation",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u12",
+   "focus": "y8-u12-f4",
+   "q": "Why can a graph of a species' decline not by itself prove what caused it?",
+   "a": "It shows a pattern or association; other factors could be the cause.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f1",
+   "q": "What happens to a stationary object when the forces on it are balanced?",
+   "a": "It stays still.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f1",
+   "q": "The same force pushes an empty trolley and a loaded trolley. Which speeds up more?",
+   "a": "The empty trolley (smaller mass).",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f2",
+   "q": "Two children of equal weight sit on a seesaw at different distances from the pivot. Which side goes down?",
+   "a": "The side of the child sitting farther from the pivot.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f2",
+   "q": "What is a control variable in a fair test?",
+   "a": "A variable kept the same so only the tested factor affects the result.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f3",
+   "q": "What is the formula for calculating speed?",
+   "a": "Speed = distance ÷ time",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f3",
+   "q": "Name a unit used for speed.",
+   "a": "m/s or km/h",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f3",
+   "q": "What type of energy does a moving object have?",
+   "a": "Kinetic energy",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f3",
+   "q": "What is a value that is very different from the rest of a data set called?",
+   "a": "Outlier",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f3",
+   "q": "Which measure of centre is the middle value when the data are in order?",
+   "a": "Median",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f4",
+   "q": "What does a distance–time curve that gets less steep show?",
+   "a": "Decreasing speed (slowing down).",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u13",
+   "focus": "y8-u13-f4",
+   "q": "What does a distance–time graph show, if it is not a picture of the route?",
+   "a": "How the distance travelled changes over time.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u14",
+   "focus": "y8-u14-f1",
+   "q": "Whose explanation of vision did Ibn al-Haytham challenge?",
+   "a": "Plato's",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u14",
+   "focus": "y8-u14-f1",
+   "q": "Name two light sources.",
+   "a": "E.g. the Sun, a lamp, a candle flame.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u14",
+   "focus": "y8-u14-f2",
+   "q": "In a ray diagram, what is the line drawn at 90° to a mirror's surface called?",
+   "a": "The normal",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u14",
+   "focus": "y8-u14-f2",
+   "q": "What is the ray travelling towards a mirror called?",
+   "a": "Incident ray",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u14",
+   "focus": "y8-u14-f2",
+   "q": "What is the ray leaving a mirror called?",
+   "a": "Reflected ray",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u14",
+   "focus": "y8-u14-f3",
+   "q": "What is the surface where two media meet called?",
+   "a": "Boundary",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u14",
+   "focus": "y8-u14-f3",
+   "q": "What happens to a light ray that enters water exactly along the normal?",
+   "a": "It passes straight through without changing direction.",
+   "difficulty": "stretch",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u14",
+   "focus": "y8-u14-f3",
+   "q": "Name one device that uses refraction.",
+   "a": "A lens, e.g. glasses, a camera or a magnifying glass.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u15",
+   "focus": "y8-u15-f1",
+   "q": "Why is it wrong to say Earth's shadow causes the Moon's phases?",
+   "a": "Phases are caused by seeing different portions of the Moon's sunlit half; Earth's shadow falls on the Moon only in a lunar eclipse.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u15",
+   "focus": "y8-u15-f2",
+   "q": "Why can the Moon sometimes be seen in the daytime?",
+   "a": "It rises and sets at different times each day, so it can be above the horizon in daylight.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u15",
+   "focus": "y8-u15-f3",
+   "q": "In which phase must the Moon be for a solar eclipse to happen?",
+   "a": "New Moon",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y8-u15",
+   "focus": "y8-u15-f3",
+   "q": "Why is there not a solar eclipse at every new Moon?",
+   "a": "The Moon's orbit is tilted, so the Sun, Moon and Earth usually do not line up exactly.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y8-u16",
+   "focus": "y8-u16-f3",
+   "q": "What finger-like structures line the small intestine and absorb nutrients?",
+   "a": "Villi",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u17",
+   "focus": "y9-u17-f1",
+   "q": "How many of the known elements occur naturally?",
+   "a": "94.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u17",
+   "focus": "y9-u17-f1",
+   "q": "What is the chemical symbol for sodium?",
+   "a": "Na",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u17",
+   "focus": "y9-u17-f1",
+   "q": "Why is Co different from CO?",
+   "a": "Co is the element cobalt; CO is carbon monoxide, a compound of carbon and oxygen.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u17",
+   "focus": "y9-u17-f2",
+   "q": "What family of elements is found in Group 1?",
+   "a": "Alkali metals",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u17",
+   "focus": "y9-u17-f2",
+   "q": "What family of elements is found in Group 2?",
+   "a": "Alkaline earth metals",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u17",
+   "focus": "y9-u17-f2",
+   "q": "Where are non-metals found on the periodic table?",
+   "a": "On the right-hand side.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u17",
+   "focus": "y9-u17-f2",
+   "q": "How did Mendeleev's periodic table help scientists before some elements were discovered?",
+   "a": "He left gaps for undiscovered elements and used the patterns to predict their properties.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u17",
+   "focus": "y9-u17-f3",
+   "q": "How is a compound different from a mixture?",
+   "a": "In a compound the elements are chemically bonded together; in a mixture the substances are not chemically bonded and keep their own properties.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u17",
+   "focus": "y9-u17-f3",
+   "q": "What is the small number written after a symbol in a chemical formula, such as the 2 in O₂, called?",
+   "a": "Subscript",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f1",
+   "q": "What charge does the nucleus of an atom have?",
+   "a": "Positive.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f1",
+   "q": "What did Rutherford conclude from most alpha particles passing straight through thin gold foil?",
+   "a": "Most of an atom is empty space, with its mass concentrated in a tiny nucleus.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f1",
+   "q": "What is the general agreement among scientists that helps an explanation become accepted called?",
+   "a": "Scientific consensus",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f1",
+   "q": "Why is an atomic model not a photograph of an atom?",
+   "a": "It is a representation based on evidence; it simplifies the atom and is not to scale.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f2",
+   "q": "Which subatomic particle has a negligible mass?",
+   "a": "Electron",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f2",
+   "q": "What is the electron arrangement of a neutral argon atom with 18 electrons?",
+   "a": "2, 8, 8.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f3",
+   "q": "What is an ion made of two or more atoms acting as one charged unit called?",
+   "a": "Polyatomic ion",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f3",
+   "q": "Do non-metals usually form positive or negative ions?",
+   "a": "Negative ions (anions).",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f3",
+   "q": "What is the formula of the ionic compound formed from Mg²⁺ and Cl⁻ ions?",
+   "a": "MgCl₂",
+   "difficulty": "stretch",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f3",
+   "q": "Why does a sodium atom form an ion with a 1+ charge?",
+   "a": "It loses one electron, so it has one more proton than electrons.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f4",
+   "q": "What is a pair of electrons shared between two atoms called?",
+   "a": "Shared pair",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f4",
+   "q": "Do covalent compounds consist of molecules or ions?",
+   "a": "Molecules.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f4",
+   "q": "What does a molecular formula show?",
+   "a": "The actual number of each type of atom in a molecule.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f5",
+   "q": "What is the name of CaO?",
+   "a": "Calcium oxide",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f5",
+   "q": "What is the name of the compound with formula CO?",
+   "a": "Carbon monoxide",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f5",
+   "q": "Name the ionic compound made of potassium ions and bromide ions.",
+   "a": "Potassium bromide",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u18",
+   "focus": "y9-u18-f5",
+   "q": "What ending does the name of a negative ion made from one non-metal usually have, as in chloride or oxide?",
+   "a": "-ide",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f1",
+   "q": "What does the Solar System consist of?",
+   "a": "The Sun and all objects gravitationally bound to it, including planets, moons, asteroids and comets.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f1",
+   "q": "Order from smallest to largest: galaxy, universe, Solar System.",
+   "a": "Solar System, galaxy, universe.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f2",
+   "q": "What may form around a comet when it comes close to the Sun?",
+   "a": "A coma and a tail.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f2",
+   "q": "Name a dwarf planet.",
+   "a": "Pluto (or Ceres, Eris).",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f2",
+   "q": "Why are meteorites useful to scientists?",
+   "a": "They provide evidence about how the Solar System formed.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f3",
+   "q": "Mars is about 1.5 AU from the Sun. How many times farther from the Sun than Earth is it?",
+   "a": "About 1.5 times.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f3",
+   "q": "Why do most diagrams of the Solar System not show planet sizes and distances to the same scale?",
+   "a": "The distances are so large compared with the sizes that the planets would be too small to see.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f4",
+   "q": "Name a type of space exploration that does not need humans on board.",
+   "a": "Robotic probes, rovers or landers.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f4",
+   "q": "Why might a single rock sample not represent a whole planet?",
+   "a": "It comes from only one location, and other parts of the planet may be different.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u19",
+   "focus": "y9-u19-f4",
+   "q": "Why is a processed space image not the same as a naked-eye view?",
+   "a": "Its colours and brightness may be changed, or it may show radiation our eyes cannot detect.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f1",
+   "q": "What happens to an object's motion when the net force on it is not zero?",
+   "a": "Its motion changes: it speeds up, slows down or changes direction.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f1",
+   "q": "What does a net force of zero tell you about the forces acting on an object?",
+   "a": "The forces are balanced; forces may still act but they cancel out.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f1",
+   "q": "Which has more inertia: a loaded truck or a bicycle?",
+   "a": "The loaded truck, because it has more mass.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f2",
+   "q": "What is the unit of acceleration?",
+   "a": "m/s²",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f2",
+   "q": "Apart from speeding up, name two ways an object can accelerate.",
+   "a": "Slowing down and changing direction.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f2",
+   "q": "A net force of 10 N gives an object an acceleration of 2 m/s². What is its mass?",
+   "a": "5 kg.",
+   "difficulty": "stretch",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f2",
+   "q": "In an investigation, what is the variable that is deliberately changed called?",
+   "a": "Independent variable",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f2",
+   "q": "Which forces make a toy car slow down and stop on a level surface?",
+   "a": "Friction and air resistance acting against the motion.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f3",
+   "q": "What does the gradient of a straight position–time graph represent?",
+   "a": "Speed",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f3",
+   "q": "An object moves 20 m in 4 s at constant speed. What is its speed?",
+   "a": "5 m/s.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f3",
+   "q": "A position–time graph is curved. Does this show a curved path or a changing speed?",
+   "a": "A changing speed.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f4",
+   "q": "What is the unit of pressure?",
+   "a": "Pascal (Pa)",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f4",
+   "q": "A force of 600 N acts on an area of 2 m². What is the pressure?",
+   "a": "300 Pa.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f4",
+   "q": "Why do tractors have wide tyres?",
+   "a": "The larger contact area lowers the pressure on the ground, so they sink less into soft soil.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f5",
+   "q": "What are the pairs of forces that occur in every interaction called?",
+   "a": "Action–reaction pairs",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f5",
+   "q": "A foot kicks a ball with a force of 50 N. What force does the ball exert on the foot?",
+   "a": "50 N in the opposite direction.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u20",
+   "focus": "y9-u20-f5",
+   "q": "A truck and a small car collide. Which exerts the larger force on the other?",
+   "a": "Neither; the forces are equal in size and opposite in direction.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f1",
+   "q": "Do two objects with the same type of charge attract or repel?",
+   "a": "Repel.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f1",
+   "q": "Name a material that is a good electrical insulator.",
+   "a": "Plastic (or rubber, glass).",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f1",
+   "q": "When a balloon is charged by rubbing, is charge created or transferred?",
+   "a": "Transferred.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f2",
+   "q": "What instrument measures current?",
+   "a": "Ammeter",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f2",
+   "q": "What instrument measures voltage?",
+   "a": "Voltmeter",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f2",
+   "q": "Which scientist showed that electricity could be produced continuously to generate a current?",
+   "a": "Alessandro Volta",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f2",
+   "q": "How does the current entering a lamp compare with the current leaving it?",
+   "a": "It is the same; current is not used up.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f3",
+   "q": "What happens to the total resistance of a series circuit when another resistor is added?",
+   "a": "It increases.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f3",
+   "q": "Two parallel branches carry 0.2 A and 0.3 A. What is the total current?",
+   "a": "0.5 A.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f3",
+   "q": "What is a point where a circuit splits into branches called?",
+   "a": "Junction",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f4",
+   "q": "What does it mean to say energy is conserved?",
+   "a": "Energy cannot be created or destroyed, only transferred.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f4",
+   "q": "A lamp is supplied with 100 J and transfers 20 J as light. How much energy is transferred as thermal energy?",
+   "a": "80 J.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f4",
+   "q": "What word describes how much of the input energy is transferred usefully?",
+   "a": "Efficiency",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f4",
+   "q": "How is charge different from energy in a circuit?",
+   "a": "Charge moves around the circuit and is not used up; energy is transferred from the source to the components.",
+   "difficulty": "stretch",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f5",
+   "q": "What drives the turbines in a hydroelectric power station?",
+   "a": "Moving (falling) water.",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f5",
+   "q": "What is the largest source of electricity generation in New Zealand?",
+   "a": "Hydroelectricity",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f5",
+   "q": "What heats the water to make steam for turbines in a geothermal power station?",
+   "a": "Heat from rocks underground.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u21",
+   "focus": "y9-u21-f5",
+   "q": "Name one limitation of generating electricity with solar panels.",
+   "a": "They produce no electricity at night and less in cloudy weather.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u24",
+   "focus": "y9-u24-f1",
+   "q": "Give an example of diffusion that does not involve living cells.",
+   "a": "Perfume spreading through a room (or food colouring spreading in water).",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u24",
+   "focus": "y9-u24-f1",
+   "q": "In the lungs, oxygen diffuses from the air sacs into what?",
+   "a": "The blood.",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u24",
+   "focus": "y9-u24-f2",
+   "q": "Which organelle in leaf cells captures light for photosynthesis?",
+   "a": "Chloroplast",
+   "difficulty": "foundation",
+   "kind": "short",
+   "oneWord": true
+  },
+  {
+   "topic": "y9-u24",
+   "focus": "y9-u24-f2",
+   "q": "Where does the glucose in a plant come from?",
+   "a": "It is made by photosynthesis in the plant's own cells, not taken from the soil.",
+   "difficulty": "core",
+   "kind": "explain",
+   "oneWord": false
+  },
+  {
+   "topic": "y9-u24",
+   "focus": "y9-u24-f3",
+   "q": "In which organelle does aerobic respiration mainly take place?",
+   "a": "Mitochondria",
+   "difficulty": "core",
+   "kind": "short",
+   "oneWord": true
+  }
+ ]
+}
