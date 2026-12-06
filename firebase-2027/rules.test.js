@@ -6,5 +6,15 @@ test('school teacher can create own history, increment and flag',async()=>{const
 test('other teachers and anonymous users cannot read or write this history',async()=>{for(const x of [env.unauthenticatedContext(),env.authenticatedContext('teacher-b',claims)]){await assertFails(getDoc(doc(x.firestore(),path)));await assertFails(setDoc(doc(x.firestore(),path),{count:1,lastUsed:serverTimestamp(),revisit:false}));}});
 test('outside school, unverified and non-Google identities cannot read history',async()=>{for(const x of [{...claims,email:'a@example.com'},{...claims,email_verified:false},{...claims,firebase:{sign_in_provider:'password'}}])await assertFails(getDoc(doc(env.authenticatedContext('teacher-a',x).firestore(),path)));});
 test('schema pollution, missing fields, incorrect types and counter manipulation fail',async()=>{const r=doc(db,path);for(const change of [{role:'admin'},{revisit:'yes'},{count:-1},{count:1000001},{count:12},{lastUsed:'tomorrow'}])await assertFails(updateDoc(r,change));await assertFails(setDoc(r,{count:1}));});
-test('named classes support owner-only setup, listing and deletion',async()=>{const r=doc(db,'teachers/teacher-a/classes/9pl');await assertSucceeds(setDoc(r,{name:'9PL',year:9}));await assertSucceeds(getDocs(collection(db,'teachers/teacher-a/classes')));await assertFails(setDoc(r,{name:'9PL',year:12}));await assertFails(setDoc(r,{name:'',year:9}));await assertFails(setDoc(r,{name:'9PL',year:9,role:'admin'}));const other=env.authenticatedContext('teacher-b',claims).firestore();await assertFails(getDoc(doc(other,r.path)));await assertFails(deleteDoc(doc(other,r.path)));await assertSucceeds(deleteDoc(r));});
+test('named classes support owner-only setup, listing and deletion',async()=>{const r=doc(db,'teachers/teacher-a/classes/9pl');await assertSucceeds(setDoc(r,{name:'9PL',year:9}));await assertSucceeds(getDocs(collection(db,'teachers/teacher-a/classes')));await assertFails(setDoc(r,{name:'9PL',year:14}));await assertFails(setDoc(r,{name:'',year:9}));await assertFails(setDoc(r,{name:'9PL',year:9,role:'admin'}));const other=env.authenticatedContext('teacher-b',claims).firestore();await assertFails(getDoc(doc(other,r.path)));await assertFails(deleteDoc(doc(other,r.path)));await assertSucceeds(deleteDoc(r));});
+test('senior class and namespaced history remain owner-only',async()=>{
+ const classRef=doc(db,'teachers/teacher-a/classes/12physics');
+ const question=doc(db,classRef.path+'/questions/senior-y12-y12-physics-mechanics-abc');
+ await assertSucceeds(setDoc(classRef,{name:'12 Physics',year:12}));
+ await assertSucceeds(setDoc(question,{count:1,lastUsed:serverTimestamp(),revisit:false}));
+ await assertFails(setDoc(doc(db,classRef.path+'/questions/senior-y14-invalid'),{count:1,lastUsed:serverTimestamp(),revisit:false}));
+ const other=env.authenticatedContext('teacher-b',claims).firestore();
+ await assertFails(getDoc(doc(other,question.path)));
+ await assertFails(setDoc(doc(other,question.path),{count:1,lastUsed:serverTimestamp(),revisit:false}));
+});
 test.after(async()=>{await env.cleanup();});

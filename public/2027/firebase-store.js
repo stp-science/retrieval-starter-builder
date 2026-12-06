@@ -15,7 +15,7 @@ export async function connect(onUser,onHistory,onError,getClass,onClasses=()=>{}
  const unauth=authSdk.onAuthStateChanged(auth,async u=>{
   stop();user=null;onHistory({},null);
   if(u&&!owns(u)){await authSdk.signOut(auth);onError('Use your verified @'+schoolDomain+' school account.');return;}
-  user=u;onUser(u);if(user)unclasses=dbSdk.onSnapshot(dbSdk.collection(db,'teachers',user.uid,'classes'),s=>onClasses(s.docs.map(x=>x.data()).filter(c=>typeof c.name==='string'&&[7,8,9,10].includes(c.year)).sort((a,b)=>a.year-b.year||a.name.localeCompare(b.name))),e=>onError('Classes could not be loaded. '+e.code));watch();
+  user=u;onUser(u);if(user)unclasses=dbSdk.onSnapshot(dbSdk.collection(db,'teachers',user.uid,'classes'),s=>onClasses(s.docs.map(x=>x.data()).filter(c=>typeof c.name==='string'&&[7,8,9,10,11,12,13].includes(c.year)).sort((a,b)=>a.year-b.year||a.name.localeCompare(b.name))),e=>onError('Classes could not be loaded. '+e.code));watch();
  });
  return {
   login:()=>{const p=new authSdk.GoogleAuthProvider();p.setCustomParameters({hd:schoolDomain,prompt:'select_account'});return authSdk.signInWithPopup(auth,p);},

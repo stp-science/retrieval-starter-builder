@@ -17,7 +17,7 @@
     "validate:artifact": "bash scripts/validate-artifact.sh",
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
-    "test:2027": "node --import tsx --test tests/class-retrieval.test.mjs tests/staff-question-bank.test.mjs tests/staff-activities.test.mjs"
+    "test:2027": "node --import tsx --test tests/class-retrieval.test.mjs tests/staff-question-bank.test.mjs tests/staff-activities.test.mjs tests/senior-staff-topics.test.mjs"
   },
   "dependencies": {
     "docx": "^9.7.1",

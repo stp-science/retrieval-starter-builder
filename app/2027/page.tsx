@@ -16,6 +16,7 @@ import { assertThinkingLinkingCoverage, buildThinkingLinkingKeywords } from "../
 
 import curriculum from "./curriculum.json";
 import { staffQuestionBank, activityQuestions } from "./staff-question-bank";
+import { seniorStaffTopics } from "./senior-staff-topics";
 import { staffVisualPrompts } from "./visual-prompts";
 import { useTeacherHistory } from "./use-history";
 import { composeStarter, lastStarterQuestions, mixQuestions } from "./history-selection";
@@ -570,10 +571,10 @@ const yearGroupTopics: Topic[] = [
   ...scientificSkillsTopics,
 ];
 
-const curriculumTopics: Topic[] = staffQuestionBank.map(t => ({
+const curriculumTopics: Topic[] = [...staffQuestionBank.map(t => ({
  id:t.id, year:t.year as YearGroup, name:t.title, strand:t.strand as Topic["strand"], keywords:t.keywords,
  optional:t.optional, focuses:t.focuses,questions:t.questions,oneWordQuestions:t.oneWordQuestions,clozeQuestions:t.clozeQuestions,
-}));
+})), ...seniorStaffTopics];
 
 const questionsForActivity = activityQuestions;
 
@@ -894,7 +895,9 @@ function addYesNoExplanation(question: GeneratedQuestion): GeneratedQuestion {
 }
 
 function focusedKnowledgePool(selectedTopics: Topic[]): GeneratedQuestion[] {
-  return selectedTopics.flatMap((topic) => (topic.focuses?.map(f=>({title:f.title,cues:f.knowledge.join(" "),id:f.id+"-s900"})) ?? []).map((concept) => ({
+  return selectedTopics.flatMap((topic) => !topic.focuses?.length
+    ? topic.questions.filter(q=>q.kind==="explain").map(q=>({...q,topicId:topic.id}))
+    : (topic.focuses?.map(f=>({title:f.title,cues:f.knowledge.join(" "),id:f.id+"-s900"})) ?? []).map((concept) => ({
     id:concept.id,
     q: concept.title,
     a: `Key ideas: ${concept.cues}.`,
@@ -1030,9 +1033,12 @@ export default function Home() {
   useEffect(()=>{setReviewOpen(false);setRepeatIds([]);setIncludeNone(false);setGenerated([]);setKeywordSet([]);setVisualSet([]);setListPromptSet([]);setShowAnswers(false);setRevealedRoulette(new Set());},[staff.className,staff.user?.uid,year,activity,focusId,selected.join(",")]);
   async function addNamedClass(event:FormEvent){event.preventDefault();if(await staff.addClass(newClassName,newClassYear))setNewClassName("");}
   function selectClass(name:string,classYear:number){staff.setClassName(name);chooseYear(classYear as YearGroup);}
+  const showClassSetup = manageClasses || (staff.classesReady && !staff.classes.length);
+  const needsSeniorClass = typeof year === "number" && year >= 11 && !staff.classes.some(c=>c.name===staff.className && c.year===year);
   function requestGenerate(){
+    if(needsSeniorClass){staff.notify(`Select a Year ${year} class or add one in Manage classes.`);return;}
     if(!staff.ready||staff.saving||!selectedTopics.length)return;
-    const bank=curriculumTopics.flatMap(t=>[...questionsForActivity(t,activity),...((activity==="brain-dump"||activity==="cops-robbers")?focusedKnowledgePool([t]):[])].map(q=>({...q,topicId:t.id})));
+    const bank=curriculumTopics.filter(t=>typeof year!=="number"||year<11||(t.year===year&&t.course===course)).flatMap(t=>[...questionsForActivity(t,activity),...((activity==="brain-dump"||activity==="cops-robbers")?focusedKnowledgePool([t]):[])].map(q=>({...q,topicId:t.id})));
     const previous=lastStarterQuestions(bank,staff.history).map(q=>generated.find(g=>g.id===q.id)??q);
     if(usesQuestionActivity&&previous.length){setLastQuestions(previous);setRepeatIds([]);setIncludeNone(false);setReviewOpen(true);}else void generate([]);
   }
@@ -2069,7 +2075,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">St Peter&apos;s Science</p>
           <h1>Your next science starter.</h1>
-          <p className="studio-meta">Years 7–10 <span>31 topics</span><span>{curriculumTopics.reduce((sum,topic)=>sum+topic.questions.length,0)} direct questions</span></p>
+          <p className="studio-meta">Years 7–13 <span>{curriculumTopics.length} topics</span><span>{curriculumTopics.reduce((sum,topic)=>sum+topic.questions.length,0)} direct questions</span></p>
           <p className="hero-copy">Choose your class, select previously taught content and create a ready-to-use activity.</p>
         </div>
         <div className="hero-stat" aria-label="Question bank size">
@@ -2078,14 +2084,20 @@ export default function Home() {
         </div>
       </section>
 
-      {staff.classesReady && (!staff.classes.length||manageClasses) && <div className="class-setup-backdrop"><section className="class-setup" role="dialog" aria-modal="true" aria-labelledby="class-setup-title">
-        <p className="eyebrow">Your teaching groups</p><h2 id="class-setup-title">{staff.classes.length?"Manage your classes":"Set up your classes"}</h2>
-        <p>Give each class its own name, such as 9PL or 10SG. Question history is saved separately for every class.</p>
-        <form onSubmit={addNamedClass}><label>Class name<input autoFocus required maxLength={60} value={newClassName} placeholder="e.g. 9PL" onChange={e=>setNewClassName(e.target.value)} disabled={staff.saving}/></label><label>Year group<select value={newClassYear} onChange={e=>setNewClassYear(Number(e.target.value))} disabled={staff.saving}>{[7,8,9,10].map(y=><option key={y} value={y}>Year {y}</option>)}</select></label><button type="submit" disabled={staff.saving||!newClassName.trim()}>Add class</button></form>
-        <ul className="managed-classes">{staff.classes.map(c=><li key={c.name}><span><strong>{c.name}</strong> · Year {c.year}</span><button type="button" disabled={staff.saving} onClick={()=>setDeleteClassName(c.name)}>Delete</button></li>)}</ul>
+      {showClassSetup && <div className="class-setup-backdrop"><section className="class-setup" role="dialog" aria-modal="true" aria-labelledby="class-setup-title">
+        <p className="eyebrow">Your teaching groups</p><h2 id="class-setup-title">{manageClasses?"Manage your classes":"Set up your classes"}</h2>
+        {!staff.classesReady ? <>
+          <p role="status">{staff.message}</p>
+          {!staff.user && <button type="button" onClick={staff.login}>Sign in with Google</button>}
+          <button type="button" onClick={()=>setManageClasses(false)}>Close</button>
+        </> : <>
+        <p>Give each class its own name, such as 9PL or 12 Physics. Question history is saved separately for every class.</p>
+        <form onSubmit={addNamedClass}><label>Class name<input autoFocus required maxLength={60} value={newClassName} placeholder="e.g. 9PL" onChange={e=>setNewClassName(e.target.value)} disabled={staff.saving}/></label><label>Year group<select value={newClassYear} onChange={e=>setNewClassYear(Number(e.target.value))} disabled={staff.saving}>{[7,8,9,10,11,12,13].map(y=><option key={y} value={y}>Year {y}</option>)}</select></label><button type="submit" disabled={staff.saving||!newClassName.trim()}>Add class</button></form>
+        <ul className="managed-classes">{staff.classes.map(c=><li key={c.name}><span><strong>{c.name}</strong> · Year {c.year}{c.deviceOnly && " · This device only"}</span><button type="button" disabled={staff.saving} onClick={()=>setDeleteClassName(c.name)}>Delete</button></li>)}</ul>
         {deleteClassName&&<div className="delete-class-confirm" role="alert"><p>Delete <strong>{deleteClassName}</strong> and its question history? This cannot be undone.</p><button disabled={staff.saving} onClick={async()=>{if(await staff.deleteClass(deleteClassName))setDeleteClassName(null);}}>Delete class and history</button><button disabled={staff.saving} onClick={()=>setDeleteClassName(null)}>Cancel</button></div>}
         <p role="status" className="bank-note">{staff.message}</p>
         <button type="button" className="generate-button" disabled={!staff.classes.length||staff.saving||!!deleteClassName} onClick={()=>setManageClasses(false)}>Done · go to starter builder</button>
+        </>}
       </section></div>}
 
       <dialog ref={reviewDialog} className="class-setup repeat-dialog" data-class-history="true" aria-labelledby="repeat-title" onCancel={e=>{if(staff.saving)e.preventDefault();else setReviewOpen(false);}}>
@@ -2098,7 +2110,7 @@ export default function Home() {
         <p className="bank-note" role="status">{/^(Could not save|This activity needs)/.test(staff.message)?staff.message:""}</p><div className="repeat-dialog-actions"><button type="button" disabled={staff.saving} onClick={()=>setReviewOpen(false)}>Cancel</button><button type="button" className="generate-button" disabled={staff.saving||(!includeNone&&!repeatIds.length)} onClick={()=>void generate(includeNone?[]:lastQuestions.filter(q=>repeatIds.includes(q.id||"")))}>Generate starter</button></div>
       </dialog>
 
-      <div className="workspace" data-class-history="true" inert={staff.classesReady&&(!staff.classes.length||manageClasses)}>
+      <div className="workspace" data-class-history="true" inert={showClassSetup}>
         <section className="builder-panel" aria-label="Starter builder">
           <div className="step-heading">
             <span className="step-number">1</span>
@@ -2107,13 +2119,14 @@ export default function Home() {
 
           <div className="staff-status" role="status">{staff.message}</div>
           <div className="class-picker">
-            <div className="class-picker-heading"><strong>Select your class</strong><button type="button" className="text-button" onClick={()=>setManageClasses(true)}>Manage classes</button></div>
+            <div className="class-picker-heading"><strong>Select your class</strong><button type="button" className="text-button" onClick={()=>{if(typeof year==="number")setNewClassYear(year);setManageClasses(true);}}>Manage classes</button></div>
             {!staff.className&&<p>Select a class before generating a starter.</p>}
-            <div className="class-choices">{staff.classes.map(c=><label key={c.name} className={staff.className===c.name?"selected":""}><input type="radio" name="starter-class" checked={staff.className===c.name} disabled={staff.saving} onChange={()=>selectClass(c.name,c.year)}/><span>{c.name}<small>Year {c.year}</small></span></label>)}</div>
+            {needsSeniorClass&&<p>Select or add a Year {year} class to save this starter to the right history.</p>}
+            <div className="class-choices">{staff.classes.map(c=><label key={c.name} className={staff.className===c.name?"selected":""}><input type="radio" name="starter-class" checked={staff.className===c.name} disabled={staff.saving} onChange={()=>selectClass(c.name,c.year)}/><span>{c.name}<small>Year {c.year}{c.deviceOnly && " · This device"}</small></span></label>)}</div>
           </div>
-          <label className="staff-optional"><input type="checkbox" checked={showOptional} onChange={e=>{setShowOptional(e.target.checked);setSelected([]);setFocusId("");}}/> Include optional topics</label>
+          {typeof year === "number" && year <= 10 && <label className="staff-optional"><input type="checkbox" checked={showOptional} onChange={e=>{setShowOptional(e.target.checked);setSelected([]);setFocusId("");}}/> Include optional topics</label>}
           <div className="year-tabs" role="group" aria-label="Year group">
-            {([7, 8, 9, 10] as YearGroup[]).map((item) => (
+            {([7, 8, 9, 10, 11, 12, 13] as YearGroup[]).map((item) => (
               <button key={item} className={year === item ? "active" : ""} onClick={() => chooseYear(item)}>{item === "IB" ? "IB Sciences" : `Year ${item}`}</button>
             ))}
           </div>
@@ -2150,7 +2163,7 @@ export default function Home() {
               </label>
             ))}
           </div>
-          <label className="focus-option"><span>Learning focus</span><select value={focusId} disabled={nonQuestionActivities.includes(activity)&&!(["brain-dump","cops-robbers"].includes(activity)&&knowledgeFocus==="focused")} onChange={e=>{setFocusId(e.target.value);setGenerated([]);}}><option value="">All focuses in selected topics</option>{curriculumTopics.filter(t=>selected.includes(t.id)).map(t=><optgroup key={t.id} label={t.name}>{t.focuses?.map(f=><option key={f.id} value={f.id}>Focus {f.number}: {f.title}</option>)}</optgroup>)}</select></label>
+          {typeof year === "number" && year <= 10 && <label className="focus-option"><span>Learning focus</span><select value={focusId} disabled={nonQuestionActivities.includes(activity)&&!(["brain-dump","cops-robbers"].includes(activity)&&knowledgeFocus==="focused")} onChange={e=>{setFocusId(e.target.value);setGenerated([]);}}><option value="">All focuses in selected topics</option>{curriculumTopics.filter(t=>selected.includes(t.id)).map(t=><optgroup key={t.id} label={t.name}>{t.focuses?.map(f=><option key={f.id} value={f.id}>Focus {f.number}: {f.title}</option>)}</optgroup>)}</select></label>}
           <p className="bank-note">Click Generate starter to choose any questions to repeat from this class’s last starter. The remaining questions will be new.</p>
 
           <div className="divider" />
@@ -2165,19 +2178,15 @@ export default function Home() {
             <b aria-hidden="true">→</b>
           </button>
 
-          <label className="format-picker"><span>Activity format</span><select value={activity} onChange={e=>chooseActivity(e.target.value as ActivityId)}>{activities.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-          <p className="selected-format-description">{activities.find(item=>item.id===activity)?.description}</p>
-          <details className="format-browser"><summary>Browse all {activities.length} activity formats</summary>
-          <div className="activity-grid">
+          <div className="activity-grid" role="group" aria-label="Activity format">
             {activities.map((item) => (
-              <button key={item.id} className={`activity-card ${activity === item.id ? "selected" : ""}`} onClick={() => chooseActivity(item.id)}>
+              <button type="button" key={item.id} className={`activity-card ${activity === item.id ? "selected" : ""}`} aria-pressed={activity === item.id} data-activity={item.id} onClick={() => chooseActivity(item.id)}>
                 <span className="activity-tag">{item.tag}</span>
                 <strong>{item.name}</strong>
                 <span>{item.description}</span>
               </button>
             ))}
           </div>
-          </details>
 
           {(activity === "brain-dump" || activity === "cops-robbers") && (
             <label className="focus-option">
@@ -2200,7 +2209,7 @@ export default function Home() {
 
           </div>
 
-          <button className="generate-button" onClick={requestGenerate} disabled={!staff.ready || staff.saving || !selected.length || (activity === "concept-map" && selected.length !== 1)}>
+          <button className="generate-button" onClick={requestGenerate} disabled={!staff.ready || staff.saving || needsSeniorClass || !selected.length || (activity === "concept-map" && selected.length !== 1)}>
             <span>Generate starter</span><span aria-hidden="true">→</span>
           </button>
           {!selected.length && <p className="validation-note">Select at least one topic to continue.</p>}
