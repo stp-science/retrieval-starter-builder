@@ -12,7 +12,7 @@ import {useState} from 'react';
 import {selectNewQuestions} from ${JSON.stringify(path.join(rootDir,'app/2027/history-selection.ts'))};
 export function useTeacherHistory(){
  const [history,setHistory]=useState({}),[className,setClassName]=useState('9QA'),[message,notify]=useState('Ready');
- return {history,className,setClassName:(name)=>{setClassName(name);setHistory({});},message,notify,classes:[{name:'9QA',year:9},{name:'9QB',year:9},{name:'11QA',year:11},{name:'12QA',year:12},{name:'13QA',year:13}],classesReady:!window.__signedOut,ready:!window.__signedOut,saving:false,user:window.__signedOut?null:{uid:'test-teacher'},addClass:async()=>true,deleteClass:async()=>true,login:async()=>{},matches:q=>!history[q.id]?.count,select:(items,n)=>selectNewQuestions(items,history,n),save:async(items)=>{const usedAt=++window.__saveClock;window.__savedBatches.push(items.map(q=>({...q})));setHistory(h=>{const next={...h};for(const q of items)if(q.id)next[q.id]={count:(h[q.id]?.count||0)+1,lastUsed:usedAt,revisit:false};return next;});return true;}};
+ return {history,className,setClassName:(name)=>{setClassName(name);setHistory({});},message,notify,classes:[{name:'9QA',year:9},{name:'9QB',year:9},{name:'11QA',year:11},{name:'12QA',year:12},{name:'13QA',year:13}],classesReady:!window.__signedOut,ready:!window.__signedOut,saving:false,user:window.__signedOut?null:{uid:'test-teacher'},addClass:async()=>true,deleteClass:async()=>true,login:async()=>{},matches:q=>!history[q.id]?.count,select:(items,n)=>selectNewQuestions(items,history,n),save:async(items)=>{if(window.__blockSave)await window.__blockSave;if(window.__failSave){notify("Could not save: Test connection error");return false;}const usedAt=++window.__saveClock;window.__savedBatches.push(items.map(q=>({...q})));setHistory(h=>{const next={...h};for(const q of items)if(q.id)next[q.id]={count:(h[q.id]?.count||0)+1,lastUsed:usedAt,revisit:false};return next;});return true;}};
 }`;
 const built=await build({entryPoints:[path.join(rootDir,'app/2027/page.tsx')],bundle:true,platform:'node',format:'cjs',packages:'external',write:false,logLevel:'silent',plugins:[{name:'staff-test',setup(b){b.onResolve({filter:/^\.\/use-history$/},()=>({path:'mock',namespace:'staff-test'}));b.onLoad({filter:/.*/,namespace:'staff-test'},()=>({contents:mockHistory,loader:'js',resolveDir:rootDir}));b.onLoad({filter:/\.css$/},()=>({contents:'',loader:'js'}));}}]});
 const module={exports:{}};new Function('require','module','exports',built.outputFiles[0].text)(createRequire(import.meta.url),module,module.exports);const App=module.exports.default;
@@ -56,7 +56,40 @@ for(const activity of activities)test(`2027 ${activity} generates the intended a
  const wordButton=document.querySelector('.export-actions .word-button');assert.ok(wordButton);assert.ok(document.querySelector('.export-actions .download-button'));
  await click(wordButton);const wordDeadline=Date.now()+5000;while(wordButton.disabled&&Date.now()<wordDeadline)await act(async()=>{await new Promise(r=>setTimeout(r,10));});assert.ok(dom.window.__downloads.some(name=>name.endsWith('.docx')),activity+' Word download');
  }finally{await teardown();}});
-test('repeat dialog waits for confirmation, contains only last starter and uses only selected repeats',async()=>{await setup();try{await selectLearning();const generate=()=>button('Generate starter',document.querySelector('.builder-panel'));await click(generate());const first=dom.window.__savedBatches.at(-1);assert.equal(first.length,8);await click(generate());const dialog=document.querySelector('.repeat-dialog');assert.ok(dialog.open);assert.equal(dom.window.__savedBatches.length,1);assert.equal(dialog.querySelectorAll('.repeat-dialog-list input:checked').length,0);assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,8);assert.ok(button('Generate starter',dialog).disabled);await click(dialog.querySelector('.repeat-dialog-list input'));await click(button('Generate starter',dialog));const second=dom.window.__savedBatches.at(-1);assert.equal(second.length,8);assert.equal(second.filter(q=>first.some(old=>old.id===q.id)).length,1);await click(generate());assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,8);await click(dialog.querySelector('.include-none input'));await click(button('Generate starter',dialog));const third=dom.window.__savedBatches.at(-1);assert.equal(third.filter(q=>second.some(old=>old.id===q.id)).length,0);}finally{await teardown();}});
+test('repeat dialog waits for confirmation, contains only last starter and uses only selected repeats',async()=>{await setup();try{await selectLearning();const generate=()=>button('Generate starter',document.querySelector('.builder-panel'));await click(generate());const first=dom.window.__savedBatches.at(-1);assert.equal(first.length,8);await click(generate());const dialog=document.querySelector('.repeat-dialog');assert.ok(dialog.open);assert.equal(dom.window.__savedBatches.length,1);assert.equal(dialog.querySelectorAll('.repeat-dialog-list input:checked').length,0);assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,8);assert.equal(button('Use new questions only',dialog).disabled,false);await click(dialog.querySelector('.repeat-dialog-list input'));await click(button('Include selected and generate',dialog));assert.equal(dialog.open,false);const second=dom.window.__savedBatches.at(-1);assert.equal(second.length,8);assert.equal(second.filter(q=>first.some(old=>old.id===q.id)).length,1);await click(generate());assert.equal(dialog.querySelectorAll('.repeat-dialog-list input').length,8);await click(button('Use new questions only',dialog));assert.equal(dialog.open,false);const third=dom.window.__savedBatches.at(-1);assert.equal(third.filter(q=>second.some(old=>old.id===q.id)).length,0);}finally{await teardown();}});
+
+test('the reuse dialog closes before a save finishes and a failed save is shown by Generate',async()=>{await setup();try{
+ await selectLearning();
+ const generate=()=>button('Generate starter',document.querySelector('.builder-panel'));
+ await click(generate());await click(generate());
+ const dialog=document.querySelector('.repeat-dialog');assert.ok(dialog.open);
+ let release;dom.window.__blockSave=new Promise(resolve=>{release=resolve;});dom.window.__failSave=true;
+ await click(button('Use new questions only',dialog));
+ assert.equal(dialog.open,false);
+ assert.equal(dom.window.__savedBatches.length,1);
+ await act(async()=>release());
+ assert.match(document.querySelector('.builder-panel .validation-note').textContent,/Could not save/);
+ assert.equal(dom.window.__savedBatches.length,1);
+}finally{await teardown();}});
+
+test('running out of new questions closes the reuse dialog and leaves the preview and history intact',async()=>{await setup();try{
+ await click(document.querySelector('.topic-option input'));
+ const focus=document.querySelector('.focus-option select');await select(focus,focus.options[1].value);
+ const generate=()=>button('Generate starter',document.querySelector('.builder-panel'));
+ for(let i=0;i<15;i++){
+  await click(generate());
+  const dialog=document.querySelector('.repeat-dialog');
+  if(dialog.open)await click(button('Use new questions only',dialog));
+  assert.equal(dialog.open,false);
+  if(document.querySelector('.builder-panel .validation-note')?.textContent.startsWith('No new questions')){
+   assert.ok(document.querySelector('.starter-sheet'));
+   const ids=dom.window.__savedBatches.flat().map(q=>q.id);
+   assert.equal(new Set(ids).size,ids.length);
+   return;
+  }
+ }
+ assert.fail('The single learning focus should run out of new questions');
+}finally{await teardown();}});
 
 test('Connect Four reveals one chosen answer and exports PowerPoint without the Word handler intercepting it',async()=>{await setup(true);try{await selectLearning();await click(document.querySelector("[data-activity='connect-four']"));await click(button('Generate starter',document.querySelector('.builder-panel')));const first=document.querySelector('[data-connect-four-reveal]');assert.ok(first);await click(first);assert.equal(document.querySelectorAll('.connect-four-square-answer:not([hidden])').length,1);await act(async()=>{await new Promise(r=>setTimeout(r,800));});const pptxButton=document.querySelector('.export-actions [data-powerpoint-download]');assert.ok(pptxButton);assert.ok(!pptxButton.classList.contains('word-button'));dom.window.PptxGenJS=class extends TestPowerPoint{async writeFile({fileName}){dom.window.__downloads.push(fileName);}};await click(pptxButton);assert.ok(dom.window.__downloads.some(name=>name.endsWith('.pptx')));assert.ok(!dom.window.__downloads.some(name=>name.endsWith('.docx')));}finally{await teardown();}});
 test('fixed boards reject an insufficient learning-focus pool without consuming any questions',async()=>{await setup();try{await click(document.querySelector('.topic-option input'));await click(document.querySelector("[data-activity='connect-four']"));const focus=document.querySelector('.focus-option select');await select(focus,focus.options[1].value);await click(button('Generate starter',document.querySelector('.builder-panel')));assert.equal(dom.window.__savedBatches.length,0);assert.match(document.querySelector('.staff-status').textContent,/needs 16 different questions/);assert.equal(document.querySelector('.starter-sheet'),null);}finally{await teardown();}});
