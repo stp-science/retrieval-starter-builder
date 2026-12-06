@@ -17,6 +17,7 @@ import { assertThinkingLinkingCoverage, buildThinkingLinkingKeywords } from "../
 import curriculum from "./curriculum.json";
 import { staffQuestionBank, activityQuestions } from "./staff-question-bank";
 import { seniorStaffTopics } from "./senior-staff-topics";
+import { applyQuestionAudit } from "./question-audit";
 import { staffVisualPrompts } from "./visual-prompts";
 import { useTeacherHistory } from "./use-history";
 import { composeStarter, lastStarterQuestions, mixQuestions } from "./history-selection";
@@ -574,7 +575,7 @@ const yearGroupTopics: Topic[] = [
 const curriculumTopics: Topic[] = [...staffQuestionBank.map(t => ({
  id:t.id, year:t.year as YearGroup, name:t.title, strand:t.strand as Topic["strand"], keywords:t.keywords,
  optional:t.optional, focuses:t.focuses,questions:t.questions,oneWordQuestions:t.oneWordQuestions,clozeQuestions:t.clozeQuestions,
-})), ...seniorStaffTopics];
+})), ...seniorStaffTopics].map((t) => applyQuestionAudit(t as Parameters<typeof applyQuestionAudit>[0]) as Topic);
 
 const questionsForActivity = activityQuestions;
 
