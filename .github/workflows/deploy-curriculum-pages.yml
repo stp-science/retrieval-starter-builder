@@ -44,6 +44,9 @@ jobs:
       - name: Verify 2027 activity coverage
         run: node --test tests/staff-2027.test.mjs
 
+      - name: Check student self-test bank and page
+        run: node --import tsx --test tests/student-2027.test.mjs
+
       - name: Include Basketball Review Shootout
         run: cp -R basketball-review-shootout out/basketball-review-shootout
 
