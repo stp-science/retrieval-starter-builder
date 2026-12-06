@@ -1,15 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { buildStudentBank } from "../app/student/student-bank.ts";
+import { buildStudentBank, STUDENT_YEARS } from "../app/student/student-bank.ts";
 
 const bank = buildStudentBank();
 
-test("student self-test covers every 2027 Year 7–13 course from the staff bank", () => {
+test("student self-test covers every 2027 Year 7–10 unit, and only the years switched on", () => {
   for (const year of [7, 8, 9, 10]) assert.ok(bank.filter((t) => t.year === year).length >= 7, `Year ${year}`);
-  for (const year of [11, 12, 13]) for (const course of ["Biology", "Chemistry", "Physics"])
-    assert.ok(bank.some((t) => t.year === year && t.course === course), `Year ${year} ${course}`);
   assert.equal(bank.filter((t) => t.year <= 10).length, 31);
+  assert.deepEqual([...new Set(bank.map((t) => t.year))].sort((a, b) => a - b), [...STUDENT_YEARS].sort((a, b) => a - b));
 });
 
 test("every student question has an answer, a unique id and a valid type", () => {

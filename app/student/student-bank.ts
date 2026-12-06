@@ -5,7 +5,7 @@ import type { StaffQuestion } from "../2027/staff-question-bank";
 
 /*
  * Student self-test bank. Built at build time from exactly the same 2027 banks the staff builder uses
- * (Years 7–10 unit plans, Year 11–13 course banks, then the department audit), so a fix made for staff
+ * (unit plans, course banks, then the department audit), so a fix made for staff
  * reaches students on the next deploy. Only what the student page needs is passed to the browser.
  */
 
@@ -72,11 +72,14 @@ function toStudent(topic: AnyTopic): StudentTopic {
   };
 }
 
+/** Year groups shown to students. Add a year here to include it. */
+export const STUDENT_YEARS = [7, 8, 9, 10];
+
 export function buildStudentBank(): StudentTopic[] {
   const junior = staffQuestionBank.map((t) => ({ ...t, name: t.title })) as unknown as AnyTopic[];
   const senior = seniorStaffTopics as unknown as AnyTopic[];
   return [...junior, ...senior]
     .map((t) => applyQuestionAudit(t as Parameters<typeof applyQuestionAudit>[0]) as unknown as AnyTopic)
     .map(toStudent)
-    .filter((t) => t.qs.length > 0);
+    .filter((t) => t.qs.length > 0 && STUDENT_YEARS.includes(t.year));
 }

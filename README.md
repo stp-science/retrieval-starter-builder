@@ -12,13 +12,15 @@ Teachers choose a year group, one or more previously taught topics, and an activ
 
 The 2027 route reuses the original interface, all 24 activities, random wheel and export controls. It uses the new 29 core and two optional unit plans, with per-class question history and revisit flags. It runs in clearly labelled device-only preview until the school Firebase project is connected. Setup notes are in `firebase-2027/SETUP.md`.
 
-## Student self-test (Years 7-13)
+## Student self-test (Years 7-10)
 
 **Student version:** [Open the self-test](https://stp-science.github.io/retrieval-starter-builder/student/)
 
-Students choose their year (and course for Years 11-13), pick topics and, for Years 7-10, Learning Focuses, then test themselves one question at a time: answer from memory, reveal the answer, and mark it Got it, Partly or Not yet. Missed questions come back first next time. Results are saved in the student's browser only. There is also a questions-and-answers revision list that can be printed.
+Students choose their year, pick topics and Learning Focuses, then test themselves one question at a time: answer from memory, reveal the answer, and mark it Got it, Partly or Not yet. Missed questions come back first next time. Results are saved in the student's browser only. There is also a questions-and-answers revision list that can be printed.
 
-It uses the same 2027 question bank as the staff builder (unit plans, Year 11-13 course banks and the department audit), built at deploy time by `app/student/student-bank.ts`, so corrections made for staff reach students automatically. Links can preselect topics, for example `/student/?year=9&topics=y9-u19` or `/student/?year=12&course=Physics`.
+It uses the same 2027 question bank as the staff builder (unit plans and the department audit), built at deploy time by `app/student/student-bank.ts`, so corrections made for staff reach students automatically. Links can preselect topics, for example `/student/?year=9&topics=y9-u19`.
+
+The year groups shown are set by `STUDENT_YEARS` in `app/student/student-bank.ts`.
 
 ## Features
 

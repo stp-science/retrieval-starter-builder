@@ -11,9 +11,7 @@ type Types = { s: boolean; e: boolean; c: boolean };
 
 const PROGRESS_KEY = "stp-selftest-progress-v1";
 const SETTINGS_KEY = "stp-selftest-settings-v1";
-const YEARS = [7, 8, 9, 10, 11, 12, 13];
 const COUNTS = [10, 20, 30, 0];
-const COURSE_LABEL: Record<string, string> = { "Agricultural & Horticultural Science": "Ag & Hort Science" };
 const TYPE_LABEL: Record<StudentQuestion["k"], string> = { s: "Quick recall", e: "Explain", c: "Fill the gap" };
 
 const read = <T,>(key: string, fallback: T): T => {
@@ -42,6 +40,9 @@ function shuffle<T>(items: T[]): T[] {
 const yearLabel = (year: number, course: string) => (year <= 10 ? `Year ${year} Science` : `Year ${year} ${course}`);
 
 export default function StudentQuiz({ topics }: { topics: StudentTopic[] }) {
+  // The year buttons follow the bank, so switching senior years on in student-bank.ts brings them straight back.
+  const YEARS = useMemo(() => [...new Set(topics.map((t) => t.year))].sort((a, b) => a - b), [topics]);
+  const yearRange = YEARS.length ? `Years ${YEARS[0]}–${YEARS[YEARS.length - 1]}` : "";
   const [year, setYear] = useState<number | null>(null);
   const [course, setCourse] = useState<string | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
@@ -83,7 +84,7 @@ export default function StudentQuiz({ topics }: { topics: StudentTopic[] }) {
     if (saved.count !== undefined && COUNTS.includes(saved.count)) setCount(saved.count);
     if (saved.types) setTypes(saved.types);
     if (saved.prioritise !== undefined) setPrioritise(saved.prioritise);
-  }, [topics]);
+  }, [topics, YEARS]);
 
   useEffect(() => {
     if (year) write(SETTINGS_KEY, { year, course, picked, count, types, prioritise });
@@ -199,7 +200,7 @@ export default function StudentQuiz({ topics }: { topics: StudentTopic[] }) {
     const url = new URL(window.location.href);
     url.search = "";
     if (year) url.searchParams.set("year", String(year));
-    if (course && year && year >= 11) url.searchParams.set("course", course);
+    if (course && courses.length > 1) url.searchParams.set("course", course);
     if (picked.length) url.searchParams.set("topics", picked.join(","));
     navigator.clipboard?.writeText(url.toString()).then(() => flash("Link copied. Share it with your class."), () => flash(url.toString()));
   }
@@ -220,7 +221,7 @@ export default function StudentQuiz({ topics }: { topics: StudentTopic[] }) {
         <a className="sq-brand" href="./" onClick={(e) => { e.preventDefault(); setMode("setup"); }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimised */}
           <img src="../stpeters-crest.webp" alt="" width={40} height={40} />
-          <span><strong>Science Self-Test</strong><small>St Peter&apos;s · Years 7–13</small></span>
+          <span><strong>Science Self-Test</strong><small>St Peter&apos;s · {yearRange}</small></span>
         </a>
         <a className="sq-home" href="https://stp-science.github.io/stp-junior-science-homepage/">Student homepage</a>
       </div>
@@ -395,11 +396,11 @@ export default function StudentQuiz({ topics }: { topics: StudentTopic[] }) {
           <div className="sq-chips" role="group" aria-label="Year group">
             {YEARS.map((y) => <button key={y} className="sq-chip" aria-pressed={year === y} onClick={() => chooseYear(y)}>Year {y}</button>)}
           </div>
-          {year && year >= 11 && (
+          {year && courses.length > 1 && (
             <>
-              <h3 className="sq-sub">{year === 11 ? "Diploma course" : "NCEA course"}</h3>
+              <h3 className="sq-sub">Course</h3>
               <div className="sq-chips" role="group" aria-label="Course">
-                {courses.map((c) => <button key={c} className="sq-chip" aria-pressed={course === c} onClick={() => chooseCourse(c)}>{COURSE_LABEL[c] ?? c}</button>)}
+                {courses.map((c) => <button key={c} className="sq-chip" aria-pressed={course === c} onClick={() => chooseCourse(c)}>{c}</button>)}
               </div>
             </>
           )}
