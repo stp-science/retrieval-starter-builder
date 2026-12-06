@@ -35,15 +35,22 @@ export function applyQuestionAudit<T extends AuditableTopic>(topic: T): T {
   const gone = new Set((removals.get(topic.id) ?? []).map((r) => key(r.q)));
   const swaps = new Map((replacements.get(topic.id) ?? []).map((r) => [key(r.q), r]));
   const fix = (list: StaffQuestion[] | undefined) =>
-    list?.filter((q) => !gone.has(key(q.q))).map((q) => {
+    list?.filter((q) => !gone.has(key(q.q))).flatMap((q) => {
       const r = swaps.get(key(q.q));
-      if (!r) return q;
-      if (q.clozeText !== undefined) return { ...q, q: r.newQ, clozeText: r.newQ.replace(/^Complete:\s*/, ""), clozeAnswer: r.newA };
-      return { ...q, q: r.newQ, a: r.newA };
+      if (!r) return [q];
+      if (q.clozeText !== undefined) {
+        const clozeText = r.newQ.replace(/^Complete:\s*/, "");
+        // A cloze must keep its blank; a reworded item without one is dropped rather than shown broken.
+        if (!clozeText.includes("________")) return [];
+        return [{ ...q, q: r.newQ, clozeText, clozeAnswer: r.newA, a: clozeText.replace("________", r.newA) }];
+      }
+      return [{ ...q, q: r.newQ, a: r.newA }];
     });
   const seen = new Set(topic.questions.map((q) => key(q.q)));
+  // Senior questions keep their "senior-y{year}-" id prefix so saved starters stay grouped by year.
+  const prefix = topic.questions.find((q) => /^senior-y\d+-/.test(q.id))?.id.match(/^senior-y\d+-/)?.[0];
   const added: StaffQuestion[] = (additions.get(topic.id) ?? []).filter((a) => !seen.has(key(a.q))).map((a) => ({
-    id: `audit-${topic.id}-${hashId(key(a.q))}`,
+    id: prefix ? `${prefix}${topic.id}-audit-${hashId(key(a.q))}` : `audit-${topic.id}-${hashId(key(a.q))}`,
     focusId: a.focus || topic.id,
     q: a.q,
     a: a.a,
