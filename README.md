@@ -12,7 +12,7 @@ Teachers choose a year group, one or more previously taught topics, and an activ
 
 The 2027 route reuses the original interface, all 24 activities, random wheel and export controls. It uses the new 29 core and two optional unit plans, with per-class question history and revisit flags. It runs in clearly labelled device-only preview until the school Firebase project is connected. Setup notes are in `firebase-2027/SETUP.md`.
 
-**2027 hybrid order:** for 2027 only, Years 9 and 10 use the topic lists in `app/2027/hybrid-2027.ts` (Year 9 gains Earth, Moon and Sun and Behaviour of Light; Electricity and Circuits and Solar System also appear in Year 10). For 2028, set `HYBRID_YEARS` to `{}` to return to the original order. The staff builder and the student self-test both use it.
+**2027 topic order:** for 2027 only, Years 9 and 10 use the topic lists in `app/2027/year-order-2027.ts` (Year 9 gains Earth, Moon and Sun and Behaviour of Light; Electricity and Circuits and Solar System also appear in Year 10). For 2028, set `YEAR_ORDER_2027` to `{}` to return to the original order. The staff builder and the student self-test both use it.
 
 ## Student self-test (Years 7-10)
 

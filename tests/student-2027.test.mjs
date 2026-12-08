@@ -2,24 +2,24 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { buildStudentBank, STUDENT_YEARS } from "../app/student/student-bank.ts";
-import { HYBRID_YEARS } from "../app/2027/hybrid-2027.ts";
+import { YEAR_ORDER_2027 } from "../app/2027/year-order-2027.ts";
 
 const bank = buildStudentBank();
 
 test("student self-test covers every 2027 Year 7–10 unit, and only the years switched on", () => {
   for (const year of [7, 8, 9, 10]) assert.ok(bank.filter((t) => t.year === year).length >= 7, `Year ${year}`);
-  // 2027 hybrid order: Years 9 and 10 list the units in HYBRID_YEARS (some shared with Year 8 or 9).
-  const hybrid = Object.keys(HYBRID_YEARS).map(Number);
-  const expected = 31 - [9, 10].filter((y) => hybrid.includes(y)).reduce((n, y) => n + (y === 9 ? 8 : 7), 0)
-    + hybrid.reduce((n, y) => n + HYBRID_YEARS[y].length, 0);
+  // 2027 order: Years 9 and 10 list the units in YEAR_ORDER_2027 (some shared with Year 8 or 9).
+  const reordered = Object.keys(YEAR_ORDER_2027).map(Number);
+  const expected = 31 - [9, 10].filter((y) => reordered.includes(y)).reduce((n, y) => n + (y === 9 ? 8 : 7), 0)
+    + reordered.reduce((n, y) => n + YEAR_ORDER_2027[y].length, 0);
   assert.equal(bank.filter((t) => t.year <= 10).length, expected);
-  for (const y of hybrid) assert.deepEqual(bank.filter((t) => t.year === y).map((t) => t.id), HYBRID_YEARS[y], `Year ${y} order`);
+  for (const y of reordered) assert.deepEqual(bank.filter((t) => t.year === y).map((t) => t.id), YEAR_ORDER_2027[y], `Year ${y} order`);
   assert.deepEqual([...new Set(bank.map((t) => t.year))].sort((a, b) => a - b), [...STUDENT_YEARS].sort((a, b) => a - b));
 });
 
 test("every student question has an answer, a unique id and a valid type", () => {
   const ids = new Set();
-  // A unit used by two years (2027 hybrid order) appears twice with the same questions, so check each unit once.
+  // A unit used by two years (2027 order) appears twice with the same questions, so check each unit once.
   const units = [...new Map(bank.map((t) => [t.id, t])).values()];
   for (const t of units) {
     assert.ok(t.qs.length >= 10, t.name);

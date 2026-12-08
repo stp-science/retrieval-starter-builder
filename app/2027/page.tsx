@@ -16,7 +16,7 @@ import { assertThinkingLinkingCoverage, buildThinkingLinkingKeywords } from "../
 
 import curriculum from "./curriculum.json";
 import { staffQuestionBank, activityQuestions } from "./staff-question-bank";
-import { applyHybridOrder } from "./hybrid-2027";
+import { applyYearOrder } from "./year-order-2027";
 import { seniorStaffTopics } from "./senior-staff-topics";
 import { applyQuestionAudit } from "./question-audit";
 import { staffVisualPrompts } from "./visual-prompts";
@@ -573,7 +573,7 @@ const yearGroupTopics: Topic[] = [
   ...scientificSkillsTopics,
 ];
 
-const curriculumTopics: Topic[] = applyHybridOrder([...staffQuestionBank.map(t => ({
+const curriculumTopics: Topic[] = applyYearOrder([...staffQuestionBank.map(t => ({
  id:t.id, year:t.year as YearGroup, name:t.title, strand:t.strand as Topic["strand"], keywords:t.keywords,
  optional:t.optional, focuses:t.focuses,questions:t.questions,oneWordQuestions:t.oneWordQuestions,clozeQuestions:t.clozeQuestions,
 })), ...seniorStaffTopics].map((t) => applyQuestionAudit(t as Parameters<typeof applyQuestionAudit>[0]) as Topic));
