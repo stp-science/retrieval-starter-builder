@@ -1,4 +1,5 @@
 import { staffQuestionBank } from "../2027/staff-question-bank";
+import { applyHybridOrder } from "../2027/hybrid-2027";
 import { seniorStaffTopics } from "../2027/senior-staff-topics";
 import { applyQuestionAudit } from "../2027/question-audit";
 import type { StaffQuestion } from "../2027/staff-question-bank";
@@ -78,8 +79,9 @@ export const STUDENT_YEARS = [7, 8, 9, 10];
 export function buildStudentBank(): StudentTopic[] {
   const junior = staffQuestionBank.map((t) => ({ ...t, name: t.title })) as unknown as AnyTopic[];
   const senior = seniorStaffTopics as unknown as AnyTopic[];
-  return [...junior, ...senior]
+  const all = [...junior, ...senior]
     .map((t) => applyQuestionAudit(t as Parameters<typeof applyQuestionAudit>[0]) as unknown as AnyTopic)
-    .map(toStudent)
+    .map(toStudent);
+  return applyHybridOrder(all)
     .filter((t) => t.qs.length > 0 && STUDENT_YEARS.includes(t.year));
 }

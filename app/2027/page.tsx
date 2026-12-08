@@ -16,6 +16,7 @@ import { assertThinkingLinkingCoverage, buildThinkingLinkingKeywords } from "../
 
 import curriculum from "./curriculum.json";
 import { staffQuestionBank, activityQuestions } from "./staff-question-bank";
+import { applyHybridOrder } from "./hybrid-2027";
 import { seniorStaffTopics } from "./senior-staff-topics";
 import { applyQuestionAudit } from "./question-audit";
 import { staffVisualPrompts } from "./visual-prompts";
@@ -572,10 +573,10 @@ const yearGroupTopics: Topic[] = [
   ...scientificSkillsTopics,
 ];
 
-const curriculumTopics: Topic[] = [...staffQuestionBank.map(t => ({
+const curriculumTopics: Topic[] = applyHybridOrder([...staffQuestionBank.map(t => ({
  id:t.id, year:t.year as YearGroup, name:t.title, strand:t.strand as Topic["strand"], keywords:t.keywords,
  optional:t.optional, focuses:t.focuses,questions:t.questions,oneWordQuestions:t.oneWordQuestions,clozeQuestions:t.clozeQuestions,
-})), ...seniorStaffTopics].map((t) => applyQuestionAudit(t as Parameters<typeof applyQuestionAudit>[0]) as Topic);
+})), ...seniorStaffTopics].map((t) => applyQuestionAudit(t as Parameters<typeof applyQuestionAudit>[0]) as Topic));
 
 const questionsForActivity = activityQuestions;
 
@@ -1070,7 +1071,7 @@ export default function Home() {
   );
   const courseLabel = year === 11 || year === 12 || year === 13 ? `Year ${year} ${course}` : year === "IB" ? `IB ${course}` : `Year ${year} Science`;
   const fileCourseLabel = courseLabel.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
-  const selectedTopics = topics.filter((topic) => selected.includes(topic.id));
+  const selectedTopics = yearTopics.filter((topic) => selected.includes(topic.id));
   const displayTopics = activity === "question-chain" && generated.length
     ? selectedTopics.filter((topic) => generated.some((question) => question.topicId === topic.id))
     : selectedTopics;
@@ -2192,7 +2193,7 @@ export default function Home() {
               </label>
             ))}
           </div>
-          {typeof year === "number" && year <= 10 && <label className="focus-option"><span>Learning focus</span><select value={focusId} disabled={nonQuestionActivities.includes(activity)&&!(["brain-dump","cops-robbers"].includes(activity)&&knowledgeFocus==="focused")} onChange={e=>{setFocusId(e.target.value);setGenerated([]);}}><option value="">All focuses in selected topics</option>{curriculumTopics.filter(t=>selected.includes(t.id)).map(t=><optgroup key={t.id} label={t.name}>{t.focuses?.map(f=><option key={f.id} value={f.id}>Focus {f.number}: {f.title}</option>)}</optgroup>)}</select></label>}
+          {typeof year === "number" && year <= 10 && <label className="focus-option"><span>Learning focus</span><select value={focusId} disabled={nonQuestionActivities.includes(activity)&&!(["brain-dump","cops-robbers"].includes(activity)&&knowledgeFocus==="focused")} onChange={e=>{setFocusId(e.target.value);setGenerated([]);}}><option value="">All focuses in selected topics</option>{curriculumTopics.filter(t=>t.year===year&&selected.includes(t.id)).map(t=><optgroup key={t.id} label={t.name}>{t.focuses?.map(f=><option key={f.id} value={f.id}>Focus {f.number}: {f.title}</option>)}</optgroup>)}</select></label>}
           {offersQuestionReuse && <p className="bank-note">When there are matching questions from this class’s last starter, you can choose whether to reuse them.</p>}
 
           <div className="divider" />
